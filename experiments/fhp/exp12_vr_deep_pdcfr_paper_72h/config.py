@@ -18,8 +18,10 @@ CHECKPOINT_SECONDS = tuple(h * 3600 for h in CHECKPOINT_HOURS)
 SMOKE_SECONDS = tuple((i + 1) * 0.001 for i in range(len(CHECKPOINT_HOURS)))
 ITERATION_SAFETY_CAP = 1_000_000
 TRAIN_MAX_SECONDS = 120 * 3600
+DEFAULT_PROJECT = "praxis-citron-391817"
+DEFAULT_SERVICE_ACCOUNT = f"fhp-vr-deep-runner@{DEFAULT_PROJECT}.iam.gserviceaccount.com"
 DEFAULT_REGION = "us-central1"
-DEFAULT_BUCKET = "gs://clever-overview-399515-fhp-vr-deep-results"
+DEFAULT_BUCKET = f"gs://{DEFAULT_PROJECT}-fhp-vr-deep-results"
 DEFAULT_BUCKET_LOCATION = "europe-west1"
 REFERENCE_VM = dict(machine_type="n2-custom-16-32768", cpu_milli=16000,
                     memory_mib=30000, memory_gib=32,
@@ -72,6 +74,7 @@ def contract(smoke=False):
         is_smoke=bool(smoke), seeds=[0] if smoke else list(SEEDS),
         training_config=training, training_config_sha256=canonical_sha256(training),
         checkpoint_schedule=list(schedule(smoke)), reference_vm=deepcopy(REFERENCE_VM),
+        default_compute_project=DEFAULT_PROJECT, service_account=DEFAULT_SERVICE_ACCOUNT,
         default_compute_region=DEFAULT_REGION, output_bucket=DEFAULT_BUCKET,
         output_bucket_location=DEFAULT_BUCKET_LOCATION,
         initialisation="fresh_from_scratch_no_warm_start", primary_endpoint_hours=72,

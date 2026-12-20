@@ -244,6 +244,9 @@ def validate(args):
         args.bucket = "gs://" + args.bucket
     if not re.fullmatch(r"gs://[a-z0-9][a-z0-9._-]+", args.bucket):
         raise ValueError("BUCKET must be a bucket name or gs://bucket, not an object prefix")
+    hook = settings(args).get("validation_hook")
+    if hook is not None:
+        hook(args)
 
 
 def preflight(args):
@@ -265,7 +268,8 @@ def main(*, experiment=DEFAULT_EXPERIMENT):
     parser.add_argument("action", choices=("run", "orchestrate", "status", "dry-run", "aggregate-only", "smoke-only"))
     for name, env in (("project", "PROJECT_ID"), ("region", "REGION"), ("bucket", "BUCKET"),
                       ("service-account", "SA_EMAIL"), ("repo-ref", "REPO_REF"), ("run-id", "RUN_ID")):
-        parser.add_argument("--" + name, default=os.environ.get(env) or experiment.get("default_" + name))
+        parser.add_argument("--" + name,
+                            default=os.environ.get(env) or experiment.get("default_" + name.replace("-", "_")))
     args = parser.parse_args()
     args.experiment = experiment
     try:

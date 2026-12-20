@@ -33,7 +33,9 @@ The repository supports both released VR-Deep variants:
 **Experiments 11 and 12: prepared paper-configuration replications** use raw FHP
 inputs, 128–128–128 networks, 10-million-entry replay capacities and lossless
 binary replay packing. Each variant is configured for three fresh 72-active-hour
-seeds with eight traversal workers on a 16-vCPU / 32-GiB custom N2 VM. These are
+seeds with eight traversal workers on a 16-vCPU / 32-GiB custom N2 VM in
+`praxis-citron-391817` / `us-central1`, with its VR-Deep results bucket in
+`europe-west1`. These are
 prepared experiments, not completed results. See
 [VR-DeepDCFR+](experiments/fhp/exp11_vr_deep_dcfr_paper_72h/README.md) and
 [VR-DeepPDCFR+](experiments/fhp/exp12_vr_deep_pdcfr_paper_72h/README.md).

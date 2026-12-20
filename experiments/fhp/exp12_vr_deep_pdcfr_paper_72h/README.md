@@ -124,8 +124,9 @@ benchmark gate** and no basis here for provisioning 128 GiB.
 
 ## Compute location, storage and cost
 
-New compute runs in **`us-central1`**. Outputs default to
-`gs://clever-overview-399515-fhp-vr-deep-results`, whose regional location was
+New compute runs in **`praxis-citron-391817` / `us-central1`**, using
+`fhp-vr-deep-runner@praxis-citron-391817.iam.gserviceaccount.com`. Outputs use
+`gs://praxis-citron-391817-fhp-vr-deep-results`, whose regional location was
 verified as **`europe-west1`**. Recheck bucket metadata before launch; compute
 region does not determine bucket location.
 
@@ -173,9 +174,9 @@ Ray smoke, then all three seed VMs and aggregation. No throughput benchmark is
 run. The cloud controller continues after the submitting terminal disconnects.
 
 ```sh
-export PROJECT_ID="clever-overview-399515"
+export PROJECT_ID="praxis-citron-391817"
 export REGION="us-central1"
-export BUCKET="gs://clever-overview-399515-fhp-vr-deep-results"
+export BUCKET="gs://praxis-citron-391817-fhp-vr-deep-results"
 export SA_EMAIL="fhp-vr-deep-runner@${PROJECT_ID}.iam.gserviceaccount.com"
 export REPO_REF="$(git rev-parse HEAD)"
 export RUN_ID="vr12-paper72-$(date -u +%Y%m%d-%H%M%S)"
@@ -186,3 +187,5 @@ python3 gcp/exp12_vr_deep_pdcfr_paper_72h_batch.py run
 Use `status` instead of `run` with the same environment to inspect the jobs.
 Outputs are written beneath `${BUCKET}/${RUN_ID}/`. The launch preflight checks
 the bucket's region independently of the compute region.
+The launcher rejects stale project, bucket or service-account settings from
+another project before making cloud requests.
