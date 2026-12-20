@@ -48,7 +48,7 @@ def publish(worker_dir, remote_uri, *, success=False):
                         remote_uri.rstrip("/") + "/SUCCESS.json"], check=True)
 
 
-class TimedVRDeepPDCFRPlus(VRDeepPDCFRPlus):
+class TimedSolverMixin:
     """Only observation/stopping changes; preserve the base iteration body."""
 
     def __init__(self, *args, **kwargs):
@@ -88,6 +88,10 @@ class TimedVRDeepPDCFRPlus(VRDeepPDCFRPlus):
             self._maybe_run_training_time_checkpoint()
         finally:
             self.at_iteration_boundary = False
+
+
+class TimedVRDeepPDCFRPlus(TimedSolverMixin, VRDeepPDCFRPlus):
+    pass
 
 
 def make_solver(seed, config, *, solver_class=TimedVRDeepPDCFRPlus):

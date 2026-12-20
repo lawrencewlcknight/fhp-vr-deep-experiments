@@ -200,6 +200,7 @@ class VRDeepPDCFRPlus(DeepCumuAdv):
         )
 
 class VRDCFRPlusRegretTrainer(RegretTrainer):
+    discount_offset = 1.5  # Preserve released/historical semantics by default.
     def __init__(
         self,
         input_size: int,
@@ -239,7 +240,7 @@ class VRDCFRPlusRegretTrainer(RegretTrainer):
         regrets = (
             target_outputs
             * math.pow(T - 1, self.alpha)
-            / (math.pow(T - 1, self.alpha) + 1.5)
+            / (math.pow(T - 1, self.alpha) + self.discount_offset)
             + cf_regrets
         )
         outputs = self.predict(self.model, infostates, legal_actions_mask)
@@ -453,10 +454,10 @@ class VRPDCFRPlusQValueTrainer(QValueTrainer):
         cache = None
         if self.cache_frozen_predictions:
             cache = build_frozen_cache(
-                len(self.buffer), self.batch_size, self.train_steps + 1,
+                len(self.buffer), self.batch_size, self.train_steps + self.extra_train_step,
                 lambda indices: self._strategies_for_rows(indices, T), device=self.device,
             )
-        for train_step in range(self.train_steps + 1):
+        for train_step in range(self.train_steps + self.extra_train_step):
             samples, indices = self.buffer.sample(
                 self.batch_size, return_indices=True, include_next_state=cache is None,
             )

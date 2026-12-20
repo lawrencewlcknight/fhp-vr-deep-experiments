@@ -957,6 +957,7 @@ class MLP(nn.Module):
     def forward(self, x):
         return self.layers(x)
 class QValueTrainer(Trainer):
+    extra_train_step = 1  # Released code; paper replication opts into exactly N updates.
     def __init__(
         self,
         history_size: int,
@@ -1050,7 +1051,7 @@ class QValueTrainer(Trainer):
             return
         best_loss = float("inf")
         self.best_model = self.init_model()
-        for train_step in range(self.train_steps + 1):
+        for train_step in range(self.train_steps + self.extra_train_step):
             samples = self.buffer.sample(self.batch_size)
             (
                 histories,

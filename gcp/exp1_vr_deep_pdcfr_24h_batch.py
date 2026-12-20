@@ -97,9 +97,11 @@ finish() {{
 trap finish EXIT
 python -m pip install -r requirements-dev.txt
 python -m pytest -q -p no:cacheprovider {' '.join(q(p) for p in spec['test_files'])}
+if [[ {1 if spec.get('skip_efficiency_benchmark', False) else 0} == 0 ]]; then
 python -m benchmarks.vr_deep_efficiency --threads 8 --iterations 2 --traversals 2048 --capacity 16384 \
   --batch 2048 --regret-steps 32 --critic-steps 101 --policy-steps 16 --seeds 0 1 2 \
   | tee "$OUT/equivalence.jsonl"
+fi
 python -m {module}.run smoke --output-root "$OUT/training" --threads 8
 """
     if stage == "train":
@@ -161,6 +163,7 @@ def build_job(args, stage):
             machine = resources.get("machine_type", machine)
             cpu = resources.get("cpu_milli", cpu)
             memory = resources.get("memory_mib", memory)
+            disk = resources.get("boot_disk_gib", disk)
     count = 3 if stage == "train" else 1
     seconds = settings(args).get("stage_seconds", {}).get(stage, seconds)
     return dict(taskGroups=[dict(taskSpec=dict(runnables=[dict(script=dict(text=script(args, stage)))],
@@ -262,7 +265,7 @@ def main(*, experiment=DEFAULT_EXPERIMENT):
     parser.add_argument("action", choices=("run", "orchestrate", "status", "dry-run", "aggregate-only", "smoke-only"))
     for name, env in (("project", "PROJECT_ID"), ("region", "REGION"), ("bucket", "BUCKET"),
                       ("service-account", "SA_EMAIL"), ("repo-ref", "REPO_REF"), ("run-id", "RUN_ID")):
-        parser.add_argument("--" + name, default=os.environ.get(env))
+        parser.add_argument("--" + name, default=os.environ.get(env) or experiment.get("default_" + name))
     args = parser.parse_args()
     args.experiment = experiment
     try:

@@ -30,6 +30,14 @@ The repository supports both released VR-Deep variants:
 
 ## Current status
 
+**Experiments 11 and 12: prepared paper-configuration replications** use raw FHP
+inputs, 128–128–128 networks, 10-million-entry replay capacities and lossless
+binary replay packing. Each variant is configured for three fresh 72-active-hour
+seeds with eight traversal workers on a 16-vCPU / 32-GiB custom N2 VM. These are
+prepared experiments, not completed results. See
+[VR-DeepDCFR+](experiments/fhp/exp11_vr_deep_dcfr_paper_72h/README.md) and
+[VR-DeepPDCFR+](experiments/fhp/exp12_vr_deep_pdcfr_paper_72h/README.md).
+
 **Experiment 7: VR-Deep 24h versus 48h evaluation** compares all three paired
 Experiment 6 trajectories using head-to-head play, rule agents, LBR and a
 remaining-round strategic audit. Final UCV Experiment 38 policies are included

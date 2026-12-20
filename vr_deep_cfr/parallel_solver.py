@@ -17,6 +17,7 @@ from experiments.fhp.exp1_vr_deep_pdcfr_24h import train as timed
 from experiments.fhp.exp2_vr_deep_lossless_24h.train import TimedEncodedVRDeepPDCFRPlus, make_solver as sequential_solver
 from fhp_vr_deep.io_utils import peak_rss_mib
 from .solver import ReservoirBuffer, CircularBuffer, set_seed
+from .packed_replay import PackedReservoirBuffer, PackedCircularBuffer, validate_packed
 
 RAY_VERSION = "2.51.2"
 WORKER_COUNT = 8
@@ -47,7 +48,8 @@ def inference_snapshot(solver, player):
         return {name: value.detach().cpu().numpy().copy() for name, value in model.state_dict().items()}
 
     return dict(token=(int(solver.num_iteration), int(player)),
-                regrets=[dict(model=state(t.model), imm_model=state(t.imm_model)) for t in solver.regret_trainers],
+                regrets=[{name: state(getattr(t, name)) for name in ("model", "imm_model")
+                          if hasattr(t, name)} for t in solver.regret_trainers],
                 # dfs calls the ONLINE/best fitted critic, not its TD target network.
                 critic=state(solver.q_value_trainer.model))
 
@@ -66,6 +68,14 @@ class StagingCircular(CircularBuffer):
         if self.size >= self.buffer_size:
             raise RuntimeError("Critic staging capacity exceeded; refusing to overwrite rows")
         super().add(*args)
+
+
+class PackedStagingReservoir(StagingReservoir, PackedReservoirBuffer):
+    pass
+
+
+class PackedStagingCircular(StagingCircular, PackedCircularBuffer):
+    pass
 
 
 def packed(buffer):
@@ -95,14 +105,21 @@ class TraversalWorker:
         # eight times. The small initial buffers are immediately replaced below.
         for name in ("advantage", "ave_policy", "baseline"):
             small[f"{name}_buffer_size"] = 1
-        self.solver = sequential_solver(seed, small)
+        if "replication_variant" in small:
+            from .paper_replication import make_sequential_solver
+            self.solver = make_sequential_solver(seed, small)
+        else:
+            self.solver = sequential_solver(seed, small)
         self.solver.logger._verbose = False
         bound = max(1, self.max_traversals * int(self.solver.game.max_game_length()))
         for trainer in (*self.solver.regret_trainers, self.solver.ave_policy_trainer):
-            trainer.buffer = StagingReservoir(bound, trainer.input_size, trainer.output_size)
+            buffer_class = (PackedStagingReservoir if isinstance(trainer.buffer, PackedReservoirBuffer)
+                            else StagingReservoir)
+            trainer.buffer = buffer_class(bound, trainer.input_size, trainer.output_size)
         critic = self.solver.q_value_trainer
-        critic.buffer = StagingCircular(bound, critic.input_size, critic.state_size, critic.output_size,
-                                        derive_next_state=False)
+        buffer_class = PackedStagingCircular if isinstance(critic.buffer, PackedCircularBuffer) else StagingCircular
+        critic.buffer = buffer_class(bound, critic.input_size, critic.state_size, critic.output_size,
+                                     derive_next_state=critic.buffer.derive_next_state)
         self.row_bound = bound
 
     def ping(self):
@@ -157,6 +174,13 @@ def validate_rows(buffer, rows):
             raise ValueError(f"Wrong replay shape/dtype: {key}")
         if not np.isfinite(array).all():
             raise ValueError(f"Non-finite traversal data: {key}")
+        if isinstance(buffer, (PackedReservoirBuffer, PackedCircularBuffer)):
+            dimensions = dict(infostate_buf=getattr(buffer, "infostate_size", None),
+                              history_buf=getattr(buffer, "history_size", None),
+                              next_history_buf=getattr(buffer, "history_size", None),
+                              next_state_buf=getattr(buffer, "state_size", None))
+            if key in dimensions:
+                validate_packed(array, dimensions[key])
         sizes.add(len(array))
     if len(sizes) != 1:
         raise ValueError("Inconsistent replay row counts")
@@ -170,9 +194,10 @@ def append_reservoir(buffer, rows):
     for key, array in rows.items():
         getattr(buffer, key)[buffer.cur_id:buffer.cur_id + fill] = array[:fill]
     buffer.cur_id += fill
+    add = buffer.add_packed if isinstance(buffer, PackedReservoirBuffer) else buffer.add
     for i in range(fill, count):
-        buffer.add(rows["infostate_buf"][i], rows["q_value_buf"][i],
-                   rows["q_value_mask_buf"][i], rows["iteration_buf"][i])
+        add(rows["infostate_buf"][i], rows["q_value_buf"][i],
+            rows["q_value_mask_buf"][i], rows["iteration_buf"][i])
 
 
 def append_circular(buffer, rows):
@@ -246,7 +271,7 @@ class RayTraversalPool:
         self.ray = None
 
 
-class ParallelVRDeepPDCFRPlus(TimedEncodedVRDeepPDCFRPlus):
+class ParallelCollectionMixin:
     """Override collection only; player order, dfs and every fitter are inherited."""
 
     def __init__(self, *, collector_config, run_seed, pool_factory=RayTraversalPool,
@@ -352,6 +377,10 @@ class ParallelVRDeepPDCFRPlus(TimedEncodedVRDeepPDCFRPlus):
         if self.pool is not None:
             self.pool.close()
             self.pool = None
+
+
+class ParallelVRDeepPDCFRPlus(ParallelCollectionMixin, TimedEncodedVRDeepPDCFRPlus):
+    pass
 
 
 def make_solver(seed, training_config, *, smoke=False, pool_factory=RayTraversalPool):
