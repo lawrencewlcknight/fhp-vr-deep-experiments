@@ -47,6 +47,9 @@ git checkout --detach {q(args.repo_ref)}
 """
     if controller:
         return text
+    # A continuation can select its frozen learner before installing that
+    # checkout's dependencies. Other experiments retain the original checkout.
+    text += settings(args).get("checkout_setup", "")
     python_version = "3.11"
     runtime_manifest = settings(args).get("runtime_manifest")
     if runtime_manifest:
@@ -71,6 +74,9 @@ mkdir -p "$OUT"
 """
     if settings(args).get("extra_requirements"):
         text += f"python -m pip install --no-cache-dir -r {q(settings(args)['extra_requirements'])}\npython -m pip check\n"
+    # Continuations may execute an immutable historical learner checkout while
+    # retaining the new experiment's orchestration code and provenance.
+    text += settings(args).get("bootstrap_setup", "")
     return text
 
 

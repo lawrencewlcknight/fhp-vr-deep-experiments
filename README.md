@@ -30,6 +30,17 @@ The repository supports both released VR-Deep variants:
 
 ## Current status
 
+**Experiment 13: prepared continuation of Experiment 8** resumes the three
+completed rich-AE VR-DeepPDCFR+ seeds from their saved 48-hour training states
+and trains to 72 cumulative active hours, with new 54/60/66/72-hour policies.
+It preserves the historical learning rules, rich AE inputs, 64–64–64 networks
+and eight traversal workers. Lossless packing of binary feature prefixes
+reduces full replay storage from 6.244 to 2.883 GiB. Compute uses
+`n2-custom-16-16384` (16 vCPUs / 16 GiB) in Praxis `us-central1`, with results in
+its regional `europe-west1` bucket. A full-capacity cloud memory gate must pass
+before production training. See
+[the source pins, continuation contract and launch commands](experiments/fhp/exp13_vr_deep_rich_ae_72h/README.md).
+
 **Experiments 11 and 12: prepared paper-configuration replications** use raw FHP
 inputs, 128–128–128 networks, 10-million-entry replay capacities and lossless
 binary replay packing. Each variant is configured for three fresh 72-active-hour

@@ -1,0 +1,1310 @@
+{
+  "schema": "fhp_vr_exp13_exp8_source_contract_v1",
+  "project": "praxis-citron-391817",
+  "source_run_id": "vr8-rich48-20261101-234215",
+  "source_commit": "70abec44561c5e141edf870512ec4237cf9fe4ad",
+  "source_uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr8-rich48-20261101-234215",
+  "original_source_bucket": "gs://clever-overview-399515-fhp-vr-deep-results",
+  "source_bucket_location": "europe-west1",
+  "source_bucket_location_type": "region",
+  "runtime": {
+    "python": "3.11.18",
+    "system": "Linux",
+    "machine": "x86_64",
+    "torch": "2.7.0+cpu",
+    "numpy": "1.26.4",
+    "ray": "2.51.2",
+    "open_spiel": "1.6.3",
+    "scipy": "1.13.1"
+  },
+  "seeds": {
+    "0": {
+      "seed": 0,
+      "worker": "task_000_rich_ae_vr_deep_pdcfr_plus_48h_seed_0",
+      "manifest_sha256": "9ea6a86b02db6f4cb7cc38b6ef36e4aa4442a81348f04e24faef0e9ef55f00c3",
+      "active_seconds": 172881.37842786298,
+      "iteration": 1310,
+      "episode": 26200000,
+      "nodes_touched": 274371228,
+      "manifest": {
+        "schema": "fhp_vr_ray_training_state_v1",
+        "algorithm_id": "rich_ae_vr_deep_pdcfr_plus_48h",
+        "seed": 0,
+        "is_smoke": false,
+        "training_config": {
+          "game_name": "FHP",
+          "advantage_buffer_size": 1000000,
+          "ave_policy_buffer_size": 1000000,
+          "baseline_buffer_size": 1000000,
+          "learning_rate": 0.001,
+          "num_traversals": 10000,
+          "advantage_network_train_steps": 750,
+          "ave_policy_network_train_steps": 5000,
+          "baseline_network_train_steps": 10000,
+          "advantage_batch_size": 2048,
+          "ave_policy_batch_size": 2048,
+          "baseline_batch_size": 2048,
+          "num_layers": 3,
+          "num_hiddens": 64,
+          "reinitialize_advantage_networks": false,
+          "use_regret_matching_argmax": true,
+          "epsilon": 0.6,
+          "fit_advantage": true,
+          "use_baseline": true,
+          "device": "cpu",
+          "evaluation_frequency": 0,
+          "max_num_iterations": 1000000,
+          "preserve_evaluation_rng": true,
+          "alpha": 2.3,
+          "gamma": 2.0,
+          "reinitialize_imm_regret_networks": true,
+          "feature_encoder_id": "fhp_hand_board_strategic_ae_v1"
+        },
+        "training_config_sha256": "1938752e0c82490f030fcef7996183148544b7c07107f47287587b718bbc65aa",
+        "feature_encoder": {
+          "id": "fhp_hand_board_strategic_ae_v1",
+          "version": 1,
+          "lossless_modulo_suit_symmetry": true,
+          "policy_layout": {
+            "name": "strategic_AE_player_v1",
+            "total_size": 231,
+            "card_size": 104
+          },
+          "full_state_layout": {
+            "name": "strategic_AE_critic_v1",
+            "total_size": 359,
+            "card_size": 156
+          },
+          "card_order": "channel_suit_rank",
+          "betting_encoding": "two_rounds_five_slots_fold_call_raise_one_hot",
+          "base_encoder_id": "fhp_lossless_hand_board_v2",
+          "base_policy_prefix_size": 213,
+          "base_full_state_prefix_size": 323,
+          "feature_package": "AE",
+          "additive_features": [
+            "available",
+            "win_probability",
+            "tie_probability",
+            "loss_probability",
+            "equity",
+            "unbeatable",
+            "pot_bb",
+            "call_cost_bb",
+            "pot_odds",
+            "raises_remaining_fraction",
+            "acts_last",
+            "next_to_act",
+            "call_closes_final_round",
+            "equity_minus_pot_odds",
+            "equity_times_pot_odds",
+            "equity_times_closes",
+            "equity_times_raises",
+            "equity_times_position"
+          ],
+          "full_state_extra_order": "player0_then_player1; own-plus-public-only per perspective",
+          "classes": [],
+          "opponent_prior": "uniform legal holdings, NOT action-conditioned or actual hidden cards",
+          "board_table_cache_entries_per_process": 64,
+          "unavailable_features": "zero; availability indicator distinguishes missing from zero strength",
+          "blocker_reference": "1176 board-compatible holdings before own-card removal; 1081 afterwards",
+          "grouping": "unchanged exact canonical information sets; no lossy buckets"
+        },
+        "game": {
+          "name": "FHP",
+          "open_spiel_game": "universal_poker",
+          "parameters": {
+            "betting": "limit",
+            "blind": "50 100",
+            "raiseSize": "100 100",
+            "firstPlayer": "1 2",
+            "maxRaises": "3 3",
+            "numRounds": 2,
+            "numSuits": 4,
+            "numRanks": 13,
+            "numHoleCards": 2,
+            "numBoardCards": "0 3",
+            "numPlayers": 2
+          },
+          "source": {
+            "repository": "https://github.com/rpSebastian/DeepPDCFR",
+            "commit": "9f156c9fcdac7f8c9bd0debf94c9432d222858d3",
+            "class": "deeppdcfr.game.FHP"
+          }
+        },
+        "repository_commit": "70abec44561c5e141edf870512ec4237cf9fe4ad",
+        "baseline_commit": "236bf0c5e94ae90ce57545d82bbabc8bec9b7f07",
+        "runtime": {
+          "python": "3.11.18",
+          "system": "Linux",
+          "machine": "x86_64",
+          "torch": "2.7.0+cpu",
+          "numpy": "1.26.4",
+          "ray": "2.51.2",
+          "open_spiel": "1.6.3",
+          "scipy": "1.13.1"
+        },
+        "threads": 8,
+        "worker_count": 8,
+        "traversal_rng": "SeedSequence(run_seed,5102026,worker_id,iteration,player)",
+        "boundary": "completed_outer_iteration_after_policy_checkpoint_rng_restoration",
+        "completed_target_hours": 48,
+        "active_seconds": 172881.37842786298,
+        "iteration": 1310,
+        "episode": 26200000,
+        "nodes_touched": 274371228,
+        "buffers": {
+          "regret_0": {
+            "capacity": 1000000,
+            "populated_rows": 19179,
+            "arrays": {
+              "infostate_buf": {
+                "file": "regret_0__infostate_buf.npy",
+                "shape": [
+                  19179,
+                  231
+                ],
+                "dtype": "<f4"
+              },
+              "q_value_buf": {
+                "file": "regret_0__q_value_buf.npy",
+                "shape": [
+                  19179,
+                  3
+                ],
+                "dtype": "<f4"
+              },
+              "q_value_mask_buf": {
+                "file": "regret_0__q_value_mask_buf.npy",
+                "shape": [
+                  19179,
+                  3
+                ],
+                "dtype": "<f4"
+              },
+              "iteration_buf": {
+                "file": "regret_0__iteration_buf.npy",
+                "shape": [
+                  19179,
+                  1
+                ],
+                "dtype": "<f4"
+              }
+            },
+            "counters": {
+              "cur_id": 19179
+            }
+          },
+          "regret_1": {
+            "capacity": 1000000,
+            "populated_rows": 17288,
+            "arrays": {
+              "infostate_buf": {
+                "file": "regret_1__infostate_buf.npy",
+                "shape": [
+                  17288,
+                  231
+                ],
+                "dtype": "<f4"
+              },
+              "q_value_buf": {
+                "file": "regret_1__q_value_buf.npy",
+                "shape": [
+                  17288,
+                  3
+                ],
+                "dtype": "<f4"
+              },
+              "q_value_mask_buf": {
+                "file": "regret_1__q_value_mask_buf.npy",
+                "shape": [
+                  17288,
+                  3
+                ],
+                "dtype": "<f4"
+              },
+              "iteration_buf": {
+                "file": "regret_1__iteration_buf.npy",
+                "shape": [
+                  17288,
+                  1
+                ],
+                "dtype": "<f4"
+              }
+            },
+            "counters": {
+              "cur_id": 17288
+            }
+          },
+          "critic": {
+            "capacity": 1000000,
+            "populated_rows": 1000000,
+            "arrays": {
+              "history_buf": {
+                "file": "critic__history_buf.npy",
+                "shape": [
+                  1000000,
+                  359
+                ],
+                "dtype": "<f4"
+              },
+              "action_buf": {
+                "file": "critic__action_buf.npy",
+                "shape": [
+                  1000000
+                ],
+                "dtype": "<i8"
+              },
+              "next_history_buf": {
+                "file": "critic__next_history_buf.npy",
+                "shape": [
+                  1000000,
+                  359
+                ],
+                "dtype": "<f4"
+              },
+              "next_state_buf": {
+                "file": "critic__next_state_buf.npy",
+                "shape": [
+                  1000000,
+                  231
+                ],
+                "dtype": "<f4"
+              },
+              "next_legal_actions_mask_buf": {
+                "file": "critic__next_legal_actions_mask_buf.npy",
+                "shape": [
+                  1000000,
+                  3
+                ],
+                "dtype": "<i8"
+              },
+              "next_player_buf": {
+                "file": "critic__next_player_buf.npy",
+                "shape": [
+                  1000000
+                ],
+                "dtype": "<i8"
+              },
+              "done_buf": {
+                "file": "critic__done_buf.npy",
+                "shape": [
+                  1000000
+                ],
+                "dtype": "<i8"
+              },
+              "reward_buf": {
+                "file": "critic__reward_buf.npy",
+                "shape": [
+                  1000000
+                ],
+                "dtype": "<f4"
+              }
+            },
+            "counters": {
+              "cur_id": 822272,
+              "size": 1000000
+            }
+          },
+          "policy": {
+            "capacity": 1000000,
+            "populated_rows": 1000000,
+            "arrays": {
+              "infostate_buf": {
+                "file": "policy__infostate_buf.npy",
+                "shape": [
+                  1000000,
+                  231
+                ],
+                "dtype": "<f4"
+              },
+              "q_value_buf": {
+                "file": "policy__q_value_buf.npy",
+                "shape": [
+                  1000000,
+                  3
+                ],
+                "dtype": "<f4"
+              },
+              "q_value_mask_buf": {
+                "file": "policy__q_value_mask_buf.npy",
+                "shape": [
+                  1000000,
+                  3
+                ],
+                "dtype": "<f4"
+              },
+              "iteration_buf": {
+                "file": "policy__iteration_buf.npy",
+                "shape": [
+                  1000000,
+                  1
+                ],
+                "dtype": "<f4"
+              }
+            },
+            "counters": {
+              "cur_id": 47726460
+            }
+          }
+        },
+        "parent": null,
+        "files": {
+          "policy__q_value_mask_buf.npy": {
+            "sha256": "680a2b1c6bc356a697ea3d615c6fadcaf444a88dc7bc932d5c9a77fb97892a2f",
+            "size_bytes": 12000128
+          },
+          "policy__iteration_buf.npy": {
+            "sha256": "d2b5b5dd5951c4c5f2511039e2218cc681e6bad43ff402bab358102a0ce3753b",
+            "size_bytes": 4000128
+          },
+          "critic__reward_buf.npy": {
+            "sha256": "2b710a2e35b847d9f59de5d4ea5afb9c746017c681b0cba67e00e4c07747c791",
+            "size_bytes": 4000128
+          },
+          "critic__next_player_buf.npy": {
+            "sha256": "fe4fd9e28f2d37f848c65bedf2b711bb7f82b14fd1d51beffd4fd395e4129d5e",
+            "size_bytes": 8000128
+          },
+          "regret_0__q_value_buf.npy": {
+            "sha256": "1234fbe747a13e926bc84a3b1015522939f140fe5b7b5b039f5de67327be060f",
+            "size_bytes": 230276
+          },
+          "learner.pt": {
+            "sha256": "b27fd7f2849cf283c171b0d68f252835425c7ddb2450ac7a0183c5b7714cc8c1",
+            "size_bytes": 2310141
+          },
+          "regret_0__iteration_buf.npy": {
+            "sha256": "b887a077c9a0cee8b33fa5705eceae8e6f90879171ff3ff1d6e6a2d6a22f2e69",
+            "size_bytes": 76844
+          },
+          "critic__next_history_buf.npy": {
+            "sha256": "dae58ad8009211395fa61f625452778c3aa44cac101bc1014e2ae545e506af98",
+            "size_bytes": 1436000128
+          },
+          "regret_1__q_value_buf.npy": {
+            "sha256": "226dc9a2a3ea0bd1c876cab0c55329df082b850ea2a6bb160b1630c0cba40b53",
+            "size_bytes": 207584
+          },
+          "policy__q_value_buf.npy": {
+            "sha256": "2b23222daf5e4c41558b294b53ed8ce8502d6a6836c8c666a86b00d75ed59bb6",
+            "size_bytes": 12000128
+          },
+          "regret_0__q_value_mask_buf.npy": {
+            "sha256": "8e97ded1f11a298cc12b684cf38ec37d1e235cfa91cc1d11a2f5d01bc545b3c1",
+            "size_bytes": 230276
+          },
+          "regret_0__infostate_buf.npy": {
+            "sha256": "fa68de02714beb7bdad2b98b1263327c1f6d81100b52f407d07de3be2dd12984",
+            "size_bytes": 17721524
+          },
+          "critic__next_legal_actions_mask_buf.npy": {
+            "sha256": "8f10ace5366c545496f2f7232012bd8ca61d40ffd08c2c8f381471a3ee110bd8",
+            "size_bytes": 24000128
+          },
+          "regret_1__iteration_buf.npy": {
+            "sha256": "60d2198eb0588c4ba2ea587099284f5d92693f3c733f1909f67b2f0476fc06c8",
+            "size_bytes": 69280
+          },
+          "critic__done_buf.npy": {
+            "sha256": "567b7da5862646782f1c6829ee949d2e95bd802eb596db884b063bf10beabb7e",
+            "size_bytes": 8000128
+          },
+          "policy__infostate_buf.npy": {
+            "sha256": "eabf3b59ad7dbfa8f0e7d2d594abfa789bf003e1449d2195f61bf49150ead293",
+            "size_bytes": 924000128
+          },
+          "critic__action_buf.npy": {
+            "sha256": "ec57984868af134a804e2be40234461ce909618d31372336d1d58682a68dd3aa",
+            "size_bytes": 8000128
+          },
+          "regret_1__q_value_mask_buf.npy": {
+            "sha256": "e8357fda7b44db80197875e9f43d5b9322c52ce3979dd0cf9d9fa55747603bcc",
+            "size_bytes": 207584
+          },
+          "critic__history_buf.npy": {
+            "sha256": "1991e754010a26f73b624670ee443f0046e31b087ea03a7475c47a4b57911dbb",
+            "size_bytes": 1436000128
+          },
+          "critic__next_state_buf.npy": {
+            "sha256": "629c77cddb949bbc6746c6d68354461046639c1311c42db46d9dc457adf81e1d",
+            "size_bytes": 924000128
+          },
+          "regret_1__infostate_buf.npy": {
+            "sha256": "3d422e9b0b12c074847aa76af8d6aa6c36cabcb4ae018fbf310dce6970d78afc",
+            "size_bytes": 15974240
+          }
+        }
+      }
+    },
+    "1": {
+      "seed": 1,
+      "worker": "task_001_rich_ae_vr_deep_pdcfr_plus_48h_seed_1",
+      "manifest_sha256": "e53a9e4f6dcad401d7aa5e0cd30ba968eb1a7fd085d97b99812c3226900bab02",
+      "active_seconds": 172920.43172637402,
+      "iteration": 1323,
+      "episode": 26460000,
+      "nodes_touched": 277528397,
+      "manifest": {
+        "schema": "fhp_vr_ray_training_state_v1",
+        "algorithm_id": "rich_ae_vr_deep_pdcfr_plus_48h",
+        "seed": 1,
+        "is_smoke": false,
+        "training_config": {
+          "game_name": "FHP",
+          "advantage_buffer_size": 1000000,
+          "ave_policy_buffer_size": 1000000,
+          "baseline_buffer_size": 1000000,
+          "learning_rate": 0.001,
+          "num_traversals": 10000,
+          "advantage_network_train_steps": 750,
+          "ave_policy_network_train_steps": 5000,
+          "baseline_network_train_steps": 10000,
+          "advantage_batch_size": 2048,
+          "ave_policy_batch_size": 2048,
+          "baseline_batch_size": 2048,
+          "num_layers": 3,
+          "num_hiddens": 64,
+          "reinitialize_advantage_networks": false,
+          "use_regret_matching_argmax": true,
+          "epsilon": 0.6,
+          "fit_advantage": true,
+          "use_baseline": true,
+          "device": "cpu",
+          "evaluation_frequency": 0,
+          "max_num_iterations": 1000000,
+          "preserve_evaluation_rng": true,
+          "alpha": 2.3,
+          "gamma": 2.0,
+          "reinitialize_imm_regret_networks": true,
+          "feature_encoder_id": "fhp_hand_board_strategic_ae_v1"
+        },
+        "training_config_sha256": "1938752e0c82490f030fcef7996183148544b7c07107f47287587b718bbc65aa",
+        "feature_encoder": {
+          "id": "fhp_hand_board_strategic_ae_v1",
+          "version": 1,
+          "lossless_modulo_suit_symmetry": true,
+          "policy_layout": {
+            "name": "strategic_AE_player_v1",
+            "total_size": 231,
+            "card_size": 104
+          },
+          "full_state_layout": {
+            "name": "strategic_AE_critic_v1",
+            "total_size": 359,
+            "card_size": 156
+          },
+          "card_order": "channel_suit_rank",
+          "betting_encoding": "two_rounds_five_slots_fold_call_raise_one_hot",
+          "base_encoder_id": "fhp_lossless_hand_board_v2",
+          "base_policy_prefix_size": 213,
+          "base_full_state_prefix_size": 323,
+          "feature_package": "AE",
+          "additive_features": [
+            "available",
+            "win_probability",
+            "tie_probability",
+            "loss_probability",
+            "equity",
+            "unbeatable",
+            "pot_bb",
+            "call_cost_bb",
+            "pot_odds",
+            "raises_remaining_fraction",
+            "acts_last",
+            "next_to_act",
+            "call_closes_final_round",
+            "equity_minus_pot_odds",
+            "equity_times_pot_odds",
+            "equity_times_closes",
+            "equity_times_raises",
+            "equity_times_position"
+          ],
+          "full_state_extra_order": "player0_then_player1; own-plus-public-only per perspective",
+          "classes": [],
+          "opponent_prior": "uniform legal holdings, NOT action-conditioned or actual hidden cards",
+          "board_table_cache_entries_per_process": 64,
+          "unavailable_features": "zero; availability indicator distinguishes missing from zero strength",
+          "blocker_reference": "1176 board-compatible holdings before own-card removal; 1081 afterwards",
+          "grouping": "unchanged exact canonical information sets; no lossy buckets"
+        },
+        "game": {
+          "name": "FHP",
+          "open_spiel_game": "universal_poker",
+          "parameters": {
+            "betting": "limit",
+            "blind": "50 100",
+            "raiseSize": "100 100",
+            "firstPlayer": "1 2",
+            "maxRaises": "3 3",
+            "numRounds": 2,
+            "numSuits": 4,
+            "numRanks": 13,
+            "numHoleCards": 2,
+            "numBoardCards": "0 3",
+            "numPlayers": 2
+          },
+          "source": {
+            "repository": "https://github.com/rpSebastian/DeepPDCFR",
+            "commit": "9f156c9fcdac7f8c9bd0debf94c9432d222858d3",
+            "class": "deeppdcfr.game.FHP"
+          }
+        },
+        "repository_commit": "70abec44561c5e141edf870512ec4237cf9fe4ad",
+        "baseline_commit": "236bf0c5e94ae90ce57545d82bbabc8bec9b7f07",
+        "runtime": {
+          "python": "3.11.18",
+          "system": "Linux",
+          "machine": "x86_64",
+          "torch": "2.7.0+cpu",
+          "numpy": "1.26.4",
+          "ray": "2.51.2",
+          "open_spiel": "1.6.3",
+          "scipy": "1.13.1"
+        },
+        "threads": 8,
+        "worker_count": 8,
+        "traversal_rng": "SeedSequence(run_seed,5102026,worker_id,iteration,player)",
+        "boundary": "completed_outer_iteration_after_policy_checkpoint_rng_restoration",
+        "completed_target_hours": 48,
+        "active_seconds": 172920.43172637402,
+        "iteration": 1323,
+        "episode": 26460000,
+        "nodes_touched": 277528397,
+        "buffers": {
+          "regret_0": {
+            "capacity": 1000000,
+            "populated_rows": 19195,
+            "arrays": {
+              "infostate_buf": {
+                "file": "regret_0__infostate_buf.npy",
+                "shape": [
+                  19195,
+                  231
+                ],
+                "dtype": "<f4"
+              },
+              "q_value_buf": {
+                "file": "regret_0__q_value_buf.npy",
+                "shape": [
+                  19195,
+                  3
+                ],
+                "dtype": "<f4"
+              },
+              "q_value_mask_buf": {
+                "file": "regret_0__q_value_mask_buf.npy",
+                "shape": [
+                  19195,
+                  3
+                ],
+                "dtype": "<f4"
+              },
+              "iteration_buf": {
+                "file": "regret_0__iteration_buf.npy",
+                "shape": [
+                  19195,
+                  1
+                ],
+                "dtype": "<f4"
+              }
+            },
+            "counters": {
+              "cur_id": 19195
+            }
+          },
+          "regret_1": {
+            "capacity": 1000000,
+            "populated_rows": 17813,
+            "arrays": {
+              "infostate_buf": {
+                "file": "regret_1__infostate_buf.npy",
+                "shape": [
+                  17813,
+                  231
+                ],
+                "dtype": "<f4"
+              },
+              "q_value_buf": {
+                "file": "regret_1__q_value_buf.npy",
+                "shape": [
+                  17813,
+                  3
+                ],
+                "dtype": "<f4"
+              },
+              "q_value_mask_buf": {
+                "file": "regret_1__q_value_mask_buf.npy",
+                "shape": [
+                  17813,
+                  3
+                ],
+                "dtype": "<f4"
+              },
+              "iteration_buf": {
+                "file": "regret_1__iteration_buf.npy",
+                "shape": [
+                  17813,
+                  1
+                ],
+                "dtype": "<f4"
+              }
+            },
+            "counters": {
+              "cur_id": 17813
+            }
+          },
+          "critic": {
+            "capacity": 1000000,
+            "populated_rows": 1000000,
+            "arrays": {
+              "history_buf": {
+                "file": "critic__history_buf.npy",
+                "shape": [
+                  1000000,
+                  359
+                ],
+                "dtype": "<f4"
+              },
+              "action_buf": {
+                "file": "critic__action_buf.npy",
+                "shape": [
+                  1000000
+                ],
+                "dtype": "<i8"
+              },
+              "next_history_buf": {
+                "file": "critic__next_history_buf.npy",
+                "shape": [
+                  1000000,
+                  359
+                ],
+                "dtype": "<f4"
+              },
+              "next_state_buf": {
+                "file": "critic__next_state_buf.npy",
+                "shape": [
+                  1000000,
+                  231
+                ],
+                "dtype": "<f4"
+              },
+              "next_legal_actions_mask_buf": {
+                "file": "critic__next_legal_actions_mask_buf.npy",
+                "shape": [
+                  1000000,
+                  3
+                ],
+                "dtype": "<i8"
+              },
+              "next_player_buf": {
+                "file": "critic__next_player_buf.npy",
+                "shape": [
+                  1000000
+                ],
+                "dtype": "<i8"
+              },
+              "done_buf": {
+                "file": "critic__done_buf.npy",
+                "shape": [
+                  1000000
+                ],
+                "dtype": "<i8"
+              },
+              "reward_buf": {
+                "file": "critic__reward_buf.npy",
+                "shape": [
+                  1000000
+                ],
+                "dtype": "<f4"
+              }
+            },
+            "counters": {
+              "cur_id": 268453,
+              "size": 1000000
+            }
+          },
+          "policy": {
+            "capacity": 1000000,
+            "populated_rows": 1000000,
+            "arrays": {
+              "infostate_buf": {
+                "file": "policy__infostate_buf.npy",
+                "shape": [
+                  1000000,
+                  231
+                ],
+                "dtype": "<f4"
+              },
+              "q_value_buf": {
+                "file": "policy__q_value_buf.npy",
+                "shape": [
+                  1000000,
+                  3
+                ],
+                "dtype": "<f4"
+              },
+              "q_value_mask_buf": {
+                "file": "policy__q_value_mask_buf.npy",
+                "shape": [
+                  1000000,
+                  3
+                ],
+                "dtype": "<f4"
+              },
+              "iteration_buf": {
+                "file": "policy__iteration_buf.npy",
+                "shape": [
+                  1000000,
+                  1
+                ],
+                "dtype": "<f4"
+              }
+            },
+            "counters": {
+              "cur_id": 48360965
+            }
+          }
+        },
+        "parent": null,
+        "files": {
+          "policy__q_value_mask_buf.npy": {
+            "sha256": "25c3673156d9e6180f560b421472fa26b76c5b58a13148dc1c3756de5a443c12",
+            "size_bytes": 12000128
+          },
+          "policy__iteration_buf.npy": {
+            "sha256": "ee92edf0f5329caadc1e76135a7425e27b4d1d6319e627f99917acfa30cfa13c",
+            "size_bytes": 4000128
+          },
+          "critic__reward_buf.npy": {
+            "sha256": "002789fcf66501d44a2945a454d0f136d1744430bdbda58b8fe04d0ff2fbd4c1",
+            "size_bytes": 4000128
+          },
+          "critic__next_player_buf.npy": {
+            "sha256": "af45e4c22e711c82bd91abf5a177964021de3f7b843f299624e209e0163547be",
+            "size_bytes": 8000128
+          },
+          "regret_0__q_value_buf.npy": {
+            "sha256": "ab1452da49bfb03108e0a2ad3ae16f93b49a2b1adddc6eb0d3fa7db6184e767d",
+            "size_bytes": 230468
+          },
+          "learner.pt": {
+            "sha256": "af22be77d69f7d2d70d1c92c9187040df7bdaea16b1ad324ab0666475feead4e",
+            "size_bytes": 2310141
+          },
+          "regret_0__iteration_buf.npy": {
+            "sha256": "0499d742637814b27f5c6ca21ab49f0362dfdb330b53027da600a145e01b0e54",
+            "size_bytes": 76908
+          },
+          "critic__next_history_buf.npy": {
+            "sha256": "abc4b564c82e0feedb29cdbf048f9a2718b972b127216cd0edf4c247180f389c",
+            "size_bytes": 1436000128
+          },
+          "regret_1__q_value_buf.npy": {
+            "sha256": "4a0f851f4485e9907417e288817de5c7a9fcdfa45929474ad2a4e1c9acb05ec7",
+            "size_bytes": 213884
+          },
+          "policy__q_value_buf.npy": {
+            "sha256": "e240350e86e25558c7657876586426c3cfa4aa7eb5f0df82d61833da044c76c7",
+            "size_bytes": 12000128
+          },
+          "regret_0__q_value_mask_buf.npy": {
+            "sha256": "5a6f68bf5324dccd2de524e91de8c3a0baaeec02dc8ea98df8b76e67cceb8df8",
+            "size_bytes": 230468
+          },
+          "regret_0__infostate_buf.npy": {
+            "sha256": "f2c465eaecae21bdb4c4c68bde4846d9b475dae1f7d765edcdf8ada238384bf1",
+            "size_bytes": 17736308
+          },
+          "critic__next_legal_actions_mask_buf.npy": {
+            "sha256": "6c98c64ec12acd956153e298199aa37dc528f49dbeb723a467e0bc7e432a198d",
+            "size_bytes": 24000128
+          },
+          "regret_1__iteration_buf.npy": {
+            "sha256": "5459f7bae1c62ad909b63cb461749bf602cf082f0259e453fc00d5617e792e95",
+            "size_bytes": 71380
+          },
+          "critic__done_buf.npy": {
+            "sha256": "aeecabd78ff3e95e992426666496c1b6116082a2ffbe1298da86eab0128d78c2",
+            "size_bytes": 8000128
+          },
+          "policy__infostate_buf.npy": {
+            "sha256": "fb59300f769cb89efe228095e788167f5725b8332f896a0c11e3e3972db11ec3",
+            "size_bytes": 924000128
+          },
+          "critic__action_buf.npy": {
+            "sha256": "c6306c678038b40c2d07043a9130d734d8b32386de9fe80a397079617b666670",
+            "size_bytes": 8000128
+          },
+          "regret_1__q_value_mask_buf.npy": {
+            "sha256": "c8710f2c9a013ae48d1722057094275dfb8f4c15f033d9d2ce029dc55a6d074e",
+            "size_bytes": 213884
+          },
+          "critic__history_buf.npy": {
+            "sha256": "689b74e7efb2948470456a2c8d14057128569c2731409f3030c328f05b1155ad",
+            "size_bytes": 1436000128
+          },
+          "critic__next_state_buf.npy": {
+            "sha256": "1ab19d5a2767f0a2e57d4d40fd73bef2063c6fb1b419678cf04f825186b620c3",
+            "size_bytes": 924000128
+          },
+          "regret_1__infostate_buf.npy": {
+            "sha256": "165c6117bed85d78417f34bb30dcf15afbbd22b497073eb2b6e58e43b9419aa0",
+            "size_bytes": 16459340
+          }
+        }
+      }
+    },
+    "2": {
+      "seed": 2,
+      "worker": "task_002_rich_ae_vr_deep_pdcfr_plus_48h_seed_2",
+      "manifest_sha256": "6dbe34026487a88c66a7fdecc797ffd14fd335cf55f2dbc5996eb46405ab1dbd",
+      "active_seconds": 172893.93476233399,
+      "iteration": 1456,
+      "episode": 29120000,
+      "nodes_touched": 303534623,
+      "manifest": {
+        "schema": "fhp_vr_ray_training_state_v1",
+        "algorithm_id": "rich_ae_vr_deep_pdcfr_plus_48h",
+        "seed": 2,
+        "is_smoke": false,
+        "training_config": {
+          "game_name": "FHP",
+          "advantage_buffer_size": 1000000,
+          "ave_policy_buffer_size": 1000000,
+          "baseline_buffer_size": 1000000,
+          "learning_rate": 0.001,
+          "num_traversals": 10000,
+          "advantage_network_train_steps": 750,
+          "ave_policy_network_train_steps": 5000,
+          "baseline_network_train_steps": 10000,
+          "advantage_batch_size": 2048,
+          "ave_policy_batch_size": 2048,
+          "baseline_batch_size": 2048,
+          "num_layers": 3,
+          "num_hiddens": 64,
+          "reinitialize_advantage_networks": false,
+          "use_regret_matching_argmax": true,
+          "epsilon": 0.6,
+          "fit_advantage": true,
+          "use_baseline": true,
+          "device": "cpu",
+          "evaluation_frequency": 0,
+          "max_num_iterations": 1000000,
+          "preserve_evaluation_rng": true,
+          "alpha": 2.3,
+          "gamma": 2.0,
+          "reinitialize_imm_regret_networks": true,
+          "feature_encoder_id": "fhp_hand_board_strategic_ae_v1"
+        },
+        "training_config_sha256": "1938752e0c82490f030fcef7996183148544b7c07107f47287587b718bbc65aa",
+        "feature_encoder": {
+          "id": "fhp_hand_board_strategic_ae_v1",
+          "version": 1,
+          "lossless_modulo_suit_symmetry": true,
+          "policy_layout": {
+            "name": "strategic_AE_player_v1",
+            "total_size": 231,
+            "card_size": 104
+          },
+          "full_state_layout": {
+            "name": "strategic_AE_critic_v1",
+            "total_size": 359,
+            "card_size": 156
+          },
+          "card_order": "channel_suit_rank",
+          "betting_encoding": "two_rounds_five_slots_fold_call_raise_one_hot",
+          "base_encoder_id": "fhp_lossless_hand_board_v2",
+          "base_policy_prefix_size": 213,
+          "base_full_state_prefix_size": 323,
+          "feature_package": "AE",
+          "additive_features": [
+            "available",
+            "win_probability",
+            "tie_probability",
+            "loss_probability",
+            "equity",
+            "unbeatable",
+            "pot_bb",
+            "call_cost_bb",
+            "pot_odds",
+            "raises_remaining_fraction",
+            "acts_last",
+            "next_to_act",
+            "call_closes_final_round",
+            "equity_minus_pot_odds",
+            "equity_times_pot_odds",
+            "equity_times_closes",
+            "equity_times_raises",
+            "equity_times_position"
+          ],
+          "full_state_extra_order": "player0_then_player1; own-plus-public-only per perspective",
+          "classes": [],
+          "opponent_prior": "uniform legal holdings, NOT action-conditioned or actual hidden cards",
+          "board_table_cache_entries_per_process": 64,
+          "unavailable_features": "zero; availability indicator distinguishes missing from zero strength",
+          "blocker_reference": "1176 board-compatible holdings before own-card removal; 1081 afterwards",
+          "grouping": "unchanged exact canonical information sets; no lossy buckets"
+        },
+        "game": {
+          "name": "FHP",
+          "open_spiel_game": "universal_poker",
+          "parameters": {
+            "betting": "limit",
+            "blind": "50 100",
+            "raiseSize": "100 100",
+            "firstPlayer": "1 2",
+            "maxRaises": "3 3",
+            "numRounds": 2,
+            "numSuits": 4,
+            "numRanks": 13,
+            "numHoleCards": 2,
+            "numBoardCards": "0 3",
+            "numPlayers": 2
+          },
+          "source": {
+            "repository": "https://github.com/rpSebastian/DeepPDCFR",
+            "commit": "9f156c9fcdac7f8c9bd0debf94c9432d222858d3",
+            "class": "deeppdcfr.game.FHP"
+          }
+        },
+        "repository_commit": "70abec44561c5e141edf870512ec4237cf9fe4ad",
+        "baseline_commit": "236bf0c5e94ae90ce57545d82bbabc8bec9b7f07",
+        "runtime": {
+          "python": "3.11.18",
+          "system": "Linux",
+          "machine": "x86_64",
+          "torch": "2.7.0+cpu",
+          "numpy": "1.26.4",
+          "ray": "2.51.2",
+          "open_spiel": "1.6.3",
+          "scipy": "1.13.1"
+        },
+        "threads": 8,
+        "worker_count": 8,
+        "traversal_rng": "SeedSequence(run_seed,5102026,worker_id,iteration,player)",
+        "boundary": "completed_outer_iteration_after_policy_checkpoint_rng_restoration",
+        "completed_target_hours": 48,
+        "active_seconds": 172893.93476233399,
+        "iteration": 1456,
+        "episode": 29120000,
+        "nodes_touched": 303534623,
+        "buffers": {
+          "regret_0": {
+            "capacity": 1000000,
+            "populated_rows": 19101,
+            "arrays": {
+              "infostate_buf": {
+                "file": "regret_0__infostate_buf.npy",
+                "shape": [
+                  19101,
+                  231
+                ],
+                "dtype": "<f4"
+              },
+              "q_value_buf": {
+                "file": "regret_0__q_value_buf.npy",
+                "shape": [
+                  19101,
+                  3
+                ],
+                "dtype": "<f4"
+              },
+              "q_value_mask_buf": {
+                "file": "regret_0__q_value_mask_buf.npy",
+                "shape": [
+                  19101,
+                  3
+                ],
+                "dtype": "<f4"
+              },
+              "iteration_buf": {
+                "file": "regret_0__iteration_buf.npy",
+                "shape": [
+                  19101,
+                  1
+                ],
+                "dtype": "<f4"
+              }
+            },
+            "counters": {
+              "cur_id": 19101
+            }
+          },
+          "regret_1": {
+            "capacity": 1000000,
+            "populated_rows": 17162,
+            "arrays": {
+              "infostate_buf": {
+                "file": "regret_1__infostate_buf.npy",
+                "shape": [
+                  17162,
+                  231
+                ],
+                "dtype": "<f4"
+              },
+              "q_value_buf": {
+                "file": "regret_1__q_value_buf.npy",
+                "shape": [
+                  17162,
+                  3
+                ],
+                "dtype": "<f4"
+              },
+              "q_value_mask_buf": {
+                "file": "regret_1__q_value_mask_buf.npy",
+                "shape": [
+                  17162,
+                  3
+                ],
+                "dtype": "<f4"
+              },
+              "iteration_buf": {
+                "file": "regret_1__iteration_buf.npy",
+                "shape": [
+                  17162,
+                  1
+                ],
+                "dtype": "<f4"
+              }
+            },
+            "counters": {
+              "cur_id": 17162
+            }
+          },
+          "critic": {
+            "capacity": 1000000,
+            "populated_rows": 1000000,
+            "arrays": {
+              "history_buf": {
+                "file": "critic__history_buf.npy",
+                "shape": [
+                  1000000,
+                  359
+                ],
+                "dtype": "<f4"
+              },
+              "action_buf": {
+                "file": "critic__action_buf.npy",
+                "shape": [
+                  1000000
+                ],
+                "dtype": "<i8"
+              },
+              "next_history_buf": {
+                "file": "critic__next_history_buf.npy",
+                "shape": [
+                  1000000,
+                  359
+                ],
+                "dtype": "<f4"
+              },
+              "next_state_buf": {
+                "file": "critic__next_state_buf.npy",
+                "shape": [
+                  1000000,
+                  231
+                ],
+                "dtype": "<f4"
+              },
+              "next_legal_actions_mask_buf": {
+                "file": "critic__next_legal_actions_mask_buf.npy",
+                "shape": [
+                  1000000,
+                  3
+                ],
+                "dtype": "<i8"
+              },
+              "next_player_buf": {
+                "file": "critic__next_player_buf.npy",
+                "shape": [
+                  1000000
+                ],
+                "dtype": "<i8"
+              },
+              "done_buf": {
+                "file": "critic__done_buf.npy",
+                "shape": [
+                  1000000
+                ],
+                "dtype": "<i8"
+              },
+              "reward_buf": {
+                "file": "critic__reward_buf.npy",
+                "shape": [
+                  1000000
+                ],
+                "dtype": "<f4"
+              }
+            },
+            "counters": {
+              "cur_id": 920341,
+              "size": 1000000
+            }
+          },
+          "policy": {
+            "capacity": 1000000,
+            "populated_rows": 1000000,
+            "arrays": {
+              "infostate_buf": {
+                "file": "policy__infostate_buf.npy",
+                "shape": [
+                  1000000,
+                  231
+                ],
+                "dtype": "<f4"
+              },
+              "q_value_buf": {
+                "file": "policy__q_value_buf.npy",
+                "shape": [
+                  1000000,
+                  3
+                ],
+                "dtype": "<f4"
+              },
+              "q_value_mask_buf": {
+                "file": "policy__q_value_mask_buf.npy",
+                "shape": [
+                  1000000,
+                  3
+                ],
+                "dtype": "<f4"
+              },
+              "iteration_buf": {
+                "file": "policy__iteration_buf.npy",
+                "shape": [
+                  1000000,
+                  1
+                ],
+                "dtype": "<f4"
+              }
+            },
+            "counters": {
+              "cur_id": 52674407
+            }
+          }
+        },
+        "parent": null,
+        "files": {
+          "policy__q_value_mask_buf.npy": {
+            "sha256": "35cddf63fb4e36b1a5b277492e7c7a9d0c8c5332cffb843bfa89635f90554b95",
+            "size_bytes": 12000128
+          },
+          "policy__iteration_buf.npy": {
+            "sha256": "a81dc7c53e2b5341ff2a1889a7f4faad90590fc30d2ede2680379ebbb1be0549",
+            "size_bytes": 4000128
+          },
+          "critic__reward_buf.npy": {
+            "sha256": "096de3367b868bb15ca0105bcc984b129b2c988956c469260f89f44a237aad47",
+            "size_bytes": 4000128
+          },
+          "critic__next_player_buf.npy": {
+            "sha256": "b3b7f769e809ad739a203861f4cb7a65824fb004f6fb2a32b3a51b7c5e5dc6d2",
+            "size_bytes": 8000128
+          },
+          "regret_0__q_value_buf.npy": {
+            "sha256": "87d0928094cff579073dfedb83372156198e130410c9339628fda93977abf961",
+            "size_bytes": 229340
+          },
+          "learner.pt": {
+            "sha256": "97482362fb68d8846d045d509d95a5bfa77052cdf2d264f4ad92ba2c743ae452",
+            "size_bytes": 2310141
+          },
+          "regret_0__iteration_buf.npy": {
+            "sha256": "b6e4dc63120ffb59b9f9361e88b0846912e12c73d38f3564f2f8abced0d3eea4",
+            "size_bytes": 76532
+          },
+          "critic__next_history_buf.npy": {
+            "sha256": "c1a063403ade090bf958889311575f46d9be0aa54935f2cd6c6b1d98332818a7",
+            "size_bytes": 1436000128
+          },
+          "regret_1__q_value_buf.npy": {
+            "sha256": "ca75ddb8d1eb06fe1c151f641be87e348af2fd035c384999b1bd7078feba9d41",
+            "size_bytes": 206072
+          },
+          "policy__q_value_buf.npy": {
+            "sha256": "13345c5b7e185114bb6671cdcd32bed9684e30a89304d6b4a27457aa654893d6",
+            "size_bytes": 12000128
+          },
+          "regret_0__q_value_mask_buf.npy": {
+            "sha256": "de8f58f0b34cd3956ade85fae3231be95107110f9a62644cf669ce946d72bc93",
+            "size_bytes": 229340
+          },
+          "regret_0__infostate_buf.npy": {
+            "sha256": "a14f1bd2ecd9207c7a72a088b42ee49243e991b36df3506268470eb66b2040fb",
+            "size_bytes": 17649452
+          },
+          "critic__next_legal_actions_mask_buf.npy": {
+            "sha256": "1af3a06a58a762784147a379f61dfa6f58b298eed42b80173280a003866a44d6",
+            "size_bytes": 24000128
+          },
+          "regret_1__iteration_buf.npy": {
+            "sha256": "b21c2e94709b65c287ed1e36c1176f00d5a456852c711f5a00ae7c8309b420a4",
+            "size_bytes": 68776
+          },
+          "critic__done_buf.npy": {
+            "sha256": "3445b47c70f9ad9ccf7f01decd53178b9be2be4dd3af8451999e2cf6999fd4de",
+            "size_bytes": 8000128
+          },
+          "policy__infostate_buf.npy": {
+            "sha256": "caecd9e710643e33081536c769f642d96fea4823793a1fc28af9381e39a2a7ec",
+            "size_bytes": 924000128
+          },
+          "critic__action_buf.npy": {
+            "sha256": "90f0b43a2ac5383b06489d75371631f62402812774233a1ff4c0a412e01fc29f",
+            "size_bytes": 8000128
+          },
+          "regret_1__q_value_mask_buf.npy": {
+            "sha256": "ae43e6fb1de7b56c695b7664c6ea99ac75126dc252e318d3da11a60edb7387ce",
+            "size_bytes": 206072
+          },
+          "critic__history_buf.npy": {
+            "sha256": "ff6470d9b88ac059580ed63ad30b924cfe03cca874e4fa0ec56ce5ced6bc3f3b",
+            "size_bytes": 1436000128
+          },
+          "critic__next_state_buf.npy": {
+            "sha256": "cb63bf8010a911848f349f92a33133d8864dbcb2fc8b6d5bfba62f93d8e463e6",
+            "size_bytes": 924000128
+          },
+          "regret_1__infostate_buf.npy": {
+            "sha256": "d7bc360b4d23396bb45b1342db22a95b9945f96a7ec68b50ffbdc3b57323ea7a",
+            "size_bytes": 15857816
+          }
+        }
+      }
+    }
+  },
+  "workers": [
+    {
+      "seed": 0,
+      "worker": "task_000_rich_ae_vr_deep_pdcfr_plus_48h_seed_0",
+      "manifest_sha256": "9ea6a86b02db6f4cb7cc38b6ef36e4aa4442a81348f04e24faef0e9ef55f00c3",
+      "active_seconds": 172881.37842786298,
+      "iteration": 1310,
+      "episode": 26200000,
+      "nodes_touched": 274371228
+    },
+    {
+      "seed": 1,
+      "worker": "task_001_rich_ae_vr_deep_pdcfr_plus_48h_seed_1",
+      "manifest_sha256": "e53a9e4f6dcad401d7aa5e0cd30ba968eb1a7fd085d97b99812c3226900bab02",
+      "active_seconds": 172920.43172637402,
+      "iteration": 1323,
+      "episode": 26460000,
+      "nodes_touched": 277528397
+    },
+    {
+      "seed": 2,
+      "worker": "task_002_rich_ae_vr_deep_pdcfr_plus_48h_seed_2",
+      "manifest_sha256": "6dbe34026487a88c66a7fdecc797ffd14fd335cf55f2dbc5996eb46405ab1dbd",
+      "active_seconds": 172893.93476233399,
+      "iteration": 1456,
+      "episode": 29120000,
+      "nodes_touched": 303534623
+    }
+  ],
+  "audit": {
+    "date": "2026-12-20",
+    "method": "Read all three production state manifests and worker SUCCESS records; listed all 66 state objects and verified inventory sizes; bucket location confirmed region EUROPE-WEST1. No replay arrays or learner payloads downloaded.",
+    "integrity": "Exact raw source manifest digests verified against historical Experiment 10 pins. All remote state object names and sizes verified. Full archive byte checksums are verified by the frozen original restore before loading."
+  }
+}

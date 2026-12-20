@@ -872,3 +872,30 @@ temporary and disappears with the Batch VM.
 Use `gcp/run_exp8_vr_deep_rich_ae_48h.sh dry-run` to inspect the smoke/train/aggregate
 plan, then `run` with a pushed `REPO_REF`. No match league is launched. See
 [the frozen contract](../experiments/fhp/exp8_vr_deep_rich_ae_48h/README.md).
+
+## Experiment 13: continue rich AE from 48 to 72 active hours
+
+Experiment 13 restores all three complete training states from Experiment 8
+run `vr8-rich48-20261101-234215` at source commit
+`70abec44561c5e141edf870512ec4237cf9fe4ad`. It keeps the historical learner and
+runtime, extends the cumulative active clock to 72 hours, and exports new
+54/60/66/72-hour policies. It preserves rich AE inputs and packs only their
+binary prefixes; continuous feature bytes and learning rules are unchanged.
+Full replay storage falls from 6.244 to 2.883 GiB. Each seed and the smoke gate
+use `n2-custom-16-16384` (16 vCPUs / 16 GiB), a 15,360 MiB Batch request and a
+200 GiB `pd-balanced` disk, with eight traversal actors. Historical source
+allocation records remain unchanged.
+
+New compute is explicitly in `praxis-citron-391817` / `us-central1`. Source
+objects and new output prefixes use
+`gs://praxis-citron-391817-fhp-vr-deep-results`, a regional `europe-west1` bucket.
+The submitting caller checks the bucket's location independently of compute;
+workers verify source objects without requiring bucket metadata access.
+
+Use `python3 gcp/exp13_vr_deep_rich_ae_72h_batch.py dry-run` to inspect the plan,
+then `run` with a pushed full `REPO_REF` and a fresh `RUN_ID`. Correctness tests,
+a full-capacity memory check on the 16 GiB VM and a tiny continuation smoke gate
+the three production tasks. Local functional tests do not certify the new
+memory allocation, and there is no throughput benchmark. Full zsh-safe setup,
+source verification and timing
+details are in [the Experiment 13 guide](../experiments/fhp/exp13_vr_deep_rich_ae_72h/README.md).
