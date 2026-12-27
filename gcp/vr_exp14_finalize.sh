@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
-WORK="${VR14_WORK:?}"
+WORK="${VR_EVAL_WORK:?}"
 OUT="$WORK/output"
-DEST="${VR14_DEST:?}"
+DEST="${VR_EVAL_DEST:?}"
 test -d "$OUT"
 exec 9>"$WORK/sync.lock"
 flock -w 480 9

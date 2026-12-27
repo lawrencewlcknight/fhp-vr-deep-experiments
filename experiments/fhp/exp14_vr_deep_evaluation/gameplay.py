@@ -10,26 +10,26 @@ from pathlib import Path
 
 import numpy as np
 
-from .protocol import HOURS, PLAN, POLICIES, SEEDS, policy_path, require, stream_seed
+from .protocol import HOURS, PLAN, POLICIES, PROTOCOL, SEEDS, policy_path, require, stream_seed
 
 LOADER = "fhp_vr_deep.evaluation_adapter:load_policy_for_evaluation"
 PANEL_SIZE = 100
 
 
-def load(root, label):
+def load(root, label, policies=POLICIES):
     from fhp_evaluation.cohort import load_policy
 
-    row = POLICIES[label]
+    row = policies[label]
     return load_policy(LOADER, str(policy_path(Path(root), row)), row["sha256"])
 
 
 class Observe:
     """Independent priority samples, mergeable across shards without bias toward short hands."""
 
-    def __init__(self, policy, task):
+    def __init__(self, policy, task, namespace=PROTOCOL):
         self.policy = policy
         self.rng = np.random.default_rng(
-            stream_seed("panel_" + task["match_id"], task["shard"], task["smoke"])
+            stream_seed("panel_" + task["match_id"], task["shard"], task["smoke"], namespace)
         )
         self.sample = [[], []]
         self.index = 0
@@ -39,8 +39,7 @@ class Observe:
         priority = float(self.rng.random())
         self.index += 1
         if len(heap) < PANEL_SIZE or priority > heap[0][0]:
-            # The player's own observation contains the public betting history, never
-            # the opponent's hole cards. This is the exact raw input of Experiment 11.
+            # Read the public board from OpenSpiel even for a rich-feature policy.
             x = np.asarray(state.information_state_tensor(player), dtype=np.uint8)
             row = {
                 "priority": priority,
@@ -49,29 +48,36 @@ class Observe:
                 "decision": self.index,
                 "information": state.information_state_string(player),
                 "round": "flop" if x[54:106].any() else "preflop",
-                "bits": np.packbits(x, bitorder="little").tobytes().hex(),
                 "legal": state.legal_actions(player),
             }
+            encoder = getattr(self.policy, "feature_encoder", None)
+            if encoder is None:
+                row["bits"] = np.packbits(x, bitorder="little").tobytes().hex()
+            else:
+                # Rich observations contain fractional values. Preserve the network's
+                # exact float32 input for all checkpoints that replay this position.
+                values = np.asarray(encoder.information_state(state, player), dtype="<f4")
+                row["features_f32le"] = values.tobytes().hex()
             heapq.heappush(heap, (priority, self.index, row))
             if len(heap) > PANEL_SIZE:
                 heapq.heappop(heap)
         return self.policy.action_probabilities(state, player)
 
 
-def score(task):
+def score(task, policies=POLICIES, namespace=PROTOCOL):
     from fhp_evaluation.cohort import portable
     from fhp_evaluation.duplicate import play_hand
     from fhp_evaluation.game import MILLI_BIG_BLINDS_PER_CHIP
     from fhp_evaluation.rule_agents import published_rule_agents
 
     start = time.monotonic()
-    game, a = load(task["path"], task["a"])
+    game, a = load(task["path"], task["a"], policies)
     rule = task["kind"] == "rule"
     if rule:
-        a = Observe(a, task)
+        a = Observe(a, task, namespace)
         b = published_rule_agents(game)[task["b"]]
     else:
-        _, b = load(task["path"], task["b"])
+        _, b = load(task["path"], task["b"], policies)
     # Match cohort.duplicate_samples, retaining seats and the rule-pair alignment.
     n = task["count"]
     rng = np.random.default_rng(task["seed"])
@@ -96,7 +102,7 @@ def score(task):
     }
 
 
-def collect(tasks, results):
+def collect(tasks, results, plan=PLAN):
     """Pool sums, never shard means. Preserve rule vectors in deal order for paired tests."""
     from fhp_evaluation.cohort import portable
 
@@ -120,14 +126,15 @@ def collect(tasks, results):
 
     matches, paired, panel = [], {}, []
     smoke = tasks[0]["smoke"]
-    for spec in PLAN["matches"]:
+    policies = plan["policies"]
+    for spec in plan["matches"]:
         group = groups[spec["match_id"]]
         require(
             [r["task"]["shard"] for r in group] == list(range(1 if smoke else spec["shards"])),
             "Missing or duplicate shard",
         )
         t = group[0]["task"]
-        a, b = POLICIES[t["a"]], POLICIES.get(t["b"])
+        a, b = policies[t["a"]], policies.get(t["b"])
         n = sum(r["task"]["count"] for r in group)
         require(n == (2 if smoke else spec["duplicate_pairs"]), "Unfinished matchup")
         total = sum(r["total"] for r in group)
@@ -167,24 +174,25 @@ def collect(tasks, results):
                 selected = heapq.nlargest(PANEL_SIZE, candidates, key=lambda r: r["priority"])
                 require(smoke or len(selected) == PANEL_SIZE, "Short decision panel")
                 panel.extend(selected)
-    require(len(groups) == len(matches) == 261, "Unexpected matchup")
+    require(len(groups) == len(matches) == len(plan["matches"]), "Unexpected matchup")
     return matches, paired, panel
 
 
-def stability(root, panel):
-    """All 18 DCFR+ policies on the identical panel. Batch the native masked softmax."""
+def panel_input(row, rich):
+    if rich:
+        values = np.frombuffer(bytes.fromhex(row["features_f32le"]), dtype="<f4")
+        require(values.size == 231 and np.isfinite(values).all(), "Invalid rich panel input")
+        return values
+    return np.unpackbits(
+        np.frombuffer(bytes.fromhex(row["bits"]), dtype=np.uint8), bitorder="little", count=190
+    )
+
+
+def stability(root, panel, group=11, policies=POLICIES):
+    """Evaluate one cohort's 18 policies on the same fixed decision panel."""
     import torch
 
-    x = np.stack(
-        [
-            np.unpackbits(
-                np.frombuffer(bytes.fromhex(r["bits"]), dtype=np.uint8),
-                bitorder="little",
-                count=190,
-            )
-            for r in panel
-        ]
-    )
+    x = np.stack([panel_input(r, group == 13) for r in panel])
     inputs = torch.tensor(x, dtype=torch.float32)
     legal = torch.tensor([[i in r["legal"] for i in range(3)] for r in panel])
     rounds = np.array([r["round"] for r in panel])
@@ -193,7 +201,7 @@ def stability(root, panel):
         for s in SEEDS:
             probs = {}
             for h in HOURS:
-                _, policy = load(root, f"vr11_{h}h_s{s}")
+                _, policy = load(root, f"vr{group}_{h}h_s{s}", policies)
                 logits = torch.cat([policy.model(batch) for batch in inputs.split(1024)])
                 probs[h] = torch.softmax(logits.masked_fill(~legal, -1e21), dim=1).numpy()
                 require(np.isfinite(probs[h]).all(), "Invalid probabilities")

@@ -176,3 +176,11 @@ Evaluate Experiment 11 against five rule agents and its earlier checkpoints,
 then play all three pairings of Experiments 11, 12 and 13 at 24, 48 and 72 hours.
 The [protocol and Batch instructions](experiments/fhp/exp14_vr_deep_evaluation/README.md)
 cover the frozen sources, local smoke test, cloud launch, recovery and reports.
+
+## Experiment 15 — VR-DeepPDCFR+ training duration
+
+Repeat Experiment 14 Studies A and B separately for Experiment 12 (raw inputs)
+and Experiment 13 (rich AE inputs). Each configuration plays the five rule
+agents and its own earlier checkpoints across three seeds. See the
+[protocol and Batch instructions](experiments/fhp/exp15_vr_deep_pdcfr_evaluation/README.md)
+for the 36 frozen policies, 28.8 million hands and separate reports.

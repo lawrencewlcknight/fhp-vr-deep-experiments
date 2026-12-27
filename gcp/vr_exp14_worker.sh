@@ -2,17 +2,17 @@
 set -Eeuo pipefail
 export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:${PATH}"
 export DEBIAN_FRONTEND=noninteractive
-WORK="${VR14_WORK:?}"
+WORK="${VR_EVAL_WORK:?}"
 OUT="$WORK/output"
-DEST="${VR14_DEST:?}"
+DEST="${VR_EVAL_DEST:?}"
 mkdir -p "$WORK"/{source,policies} "$OUT"
 exec > >(tee -a "$WORK/worker.log") 2>&1
 
 timeout 180 gcloud storage cp "$DEST/inputs/source.tar.gz" "$WORK/source.tar.gz"
-printf '%s  %s\n' "$VR14_SHA256" "$WORK/source.tar.gz" | sha256sum -c -
+printf '%s  %s\n' "$VR_EVAL_SHA256" "$WORK/source.tar.gz" | sha256sum -c -
 tar -xzf "$WORK/source.tar.gz" -C "$WORK/source"
 cd "$WORK/source"
-if [[ "$VR14_RESUME" == 1 ]]; then
+if [[ "$VR_EVAL_RESUME" == 1 ]]; then
   mkdir -p "$OUT/shards"
   timeout 900 gcloud storage rsync --recursive "$DEST/shards" "$OUT/shards"
 fi
@@ -44,8 +44,8 @@ monitor=$!
 sync_pid=$!
 trap 'kill "$monitor" "$sync_pid" 2>/dev/null || true' EXIT
 mode=()
-if [[ "$VR14_SMOKE" == 0 ]]; then mode+=(--production); fi
-"$PY" -m experiments.fhp.exp14_vr_deep_evaluation.run \
+if [[ "$VR_EVAL_SMOKE" == 0 ]]; then mode+=(--production); fi
+"$PY" -m "${VR_EVAL_MODULE:?}" \
     --input "$WORK/policies" --download --output "$OUT" --workers 16 "${mode[@]}"
 test -s "$OUT/smoke/SUCCESS.json"
-if [[ "$VR14_SMOKE" == 0 ]]; then test -s "$OUT/analysis/SUCCESS.json"; fi
+if [[ "$VR_EVAL_SMOKE" == 0 ]]; then test -s "$OUT/analysis/SUCCESS.json"; fi

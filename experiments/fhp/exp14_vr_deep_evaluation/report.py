@@ -77,7 +77,7 @@ def plot(out, summary, tv):
     ax.set(
         xticks=range(6),
         xticklabels=[o.replace("_", "\n").title() for o in RULES] + ["Suite"],
-        ylabel="Experiment 11 net mbb/hand",
+        ylabel=f"Experiment {summary.get('group', 11)} net mbb/hand",
         title="Rule benchmark · 95% training-seed intervals",
     )
     ax.legend(ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.15))
@@ -131,17 +131,20 @@ def plot(out, summary, tv):
     fig.suptitle("Change in action probabilities over each 12-hour interval")
     save(fig, "policy_stability.png")
 
-    fig, axes = plt.subplots(1, 3, figsize=(12, 4), layout="constrained")
-    bound = max(1, max(abs(r["mean_mbb"]) for r in summary["algorithm"]))
-    for ax, h in zip(axes, MATCHED):
-        heat(ax, summary["round_robin"][str(h)]["matrix"], GROUPS, f"{h} hours", bound)
-        ax.set(xlabel="Opponent", ylabel="Row policy")
-    fig.suptitle("Row payoff (mbb/hand) · 11 DCFR+ / 12 PDCFR+ / 13 PDCFR+ rich AE")
-    save(fig, "round_robin.png")
+    if "algorithm" in summary:
+        fig, axes = plt.subplots(1, 3, figsize=(12, 4), layout="constrained")
+        bound = max(1, max(abs(r["mean_mbb"]) for r in summary["algorithm"]))
+        for ax, h in zip(axes, MATCHED):
+            heat(ax, summary["round_robin"][str(h)]["matrix"], GROUPS, f"{h} hours", bound)
+            ax.set(xlabel="Opponent", ylabel="Row policy")
+        fig.suptitle("Row payoff (mbb/hand) · 11 DCFR+ / 12 PDCFR+ / 13 PDCFR+ rich AE")
+        save(fig, "round_robin.png")
     for section, shape, name in (
         ("algorithm", (3, 3), "algorithm_seeds.png"),
         ("temporal", (5, 3), "duration_seeds.png"),
     ):
+        if section not in summary:
+            continue
         fig, axes = plt.subplots(*shape, figsize=(11, shape[0] * 3.45), layout="constrained")
         bound = max(1, np.max(np.abs([r["matrix"] for r in summary[section]])))
         for ax, row in zip(axes.flat, summary[section], strict=True):
@@ -160,12 +163,13 @@ def bounds(x):
 
 
 def markdown(s, tv):
+    title = f"# Experiment {s['experiment']}"
+    if "group" in s:
+        title += f" — Experiment {s['group']} {s['configuration']}"
     if s["smoke"]:
-        return (
-            "# Experiment 14 smoke check\n\nUnscored compatibility check. No strength evidence.\n"
-        )
+        return f"{title} smoke check\n\nUnscored compatibility check. No strength evidence.\n"
     lines = [
-        "# Experiment 14 — Frozen FHP policies",
+        title if "group" in s else title + " — Frozen FHP policies",
         "",
         (
             f"{s['matchups']} matchups and {s['hands']:,} seat-swapped hands. "
@@ -186,7 +190,7 @@ def markdown(s, tv):
         [
             "",
             (
-                "The 99% intervals adjust for the five main comparisons. Conditional deal "
+                f"{s['intervals']['method']}. Conditional deal "
                 "uncertainty and training-seed sensitivity are separate. Only three trajectories "
                 "per configuration support seed inference. The bootstrap intervals are exploratory."
             ),
@@ -251,6 +255,8 @@ def markdown(s, tv):
         lines.append(
             f"| {opp.replace('_', ' ').title()} | " + " | ".join(f"{x:+.2f}" for x in scores) + " |"
         )
+    if "round_robin" not in s:
+        return "\n".join(lines) + "\n"
     lines.extend(
         [
             "",
@@ -281,7 +287,8 @@ def publish(out: Path, summary, matches, changes, panel, tv):
     (out / "analysis_summary.md").write_text(markdown(summary, tv))
     write_csv(out / "matchups.csv", matches)
     for key in ("rule_scores", "rule_changes", "algorithm", "temporal", "training"):
-        write_csv(out / f"{key}.csv", summary[key])
+        if key in summary:
+            write_csv(out / f"{key}.csv", summary[key])
     write_csv(out / "policy_stability.csv", tv)
     with (out / "decision_panel.jsonl").open("w") as stream:
         for r in panel:

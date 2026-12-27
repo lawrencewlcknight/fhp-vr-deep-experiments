@@ -29,3 +29,4 @@ line-length = 100
 [tool.setuptools.package-data]
 "fhp_vr_deep.rich_ae" = ["provenance.json", "README.md"]
 "experiments.fhp.exp14_vr_deep_evaluation" = ["schedule.json"]
+"experiments.fhp.exp15_vr_deep_pdcfr_evaluation" = ["policies.json"]

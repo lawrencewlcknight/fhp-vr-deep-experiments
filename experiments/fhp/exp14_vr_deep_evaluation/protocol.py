@@ -9,6 +9,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+EXPERIMENT = 14
+PROTOCOL = "vr14-v1"
+DEFAULT_SECONDS = 18000
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 SCHEDULE = HERE / "schedule.json"
@@ -40,6 +43,7 @@ def checked_json(path, expected):
 
 
 PLAN = checked_json(SCHEDULE, SCHEDULE_SHA)
+SCHEDULE_BYTES = SCHEDULE.read_bytes()
 POLICIES = PLAN["policies"]
 RULES = PLAN["rule_agents"]
 BUCKET = PLAN["output_bucket"]
@@ -67,14 +71,14 @@ def policy_path(root, row):
     return root / Path(row["uri"]).name
 
 
-def metadata_files():
-    files = {v["manifest_uri"]: v["manifest_sha256"] for v in POLICIES.values()}
+def metadata_files(policies=POLICIES):
+    files = {v["manifest_uri"]: v["manifest_sha256"] for v in policies.values()}
     files.update({f"{BUCKET}/{run}/analysis/seed_summary.json": h for run, h in SUMMARIES.items()})
     return {uri.removeprefix(BUCKET + "/"): h for uri, h in files.items()}
 
 
-def fetch(root):
-    """Only the 36 average policies, 12 manifests and two continuation summaries."""
+def fetch(root, policies=POLICIES):
+    """Only average policies, training manifests and the two continuation summaries."""
 
     def copy(uri, dest, expected):
         if dest.exists():
@@ -90,15 +94,16 @@ def fetch(root):
         require(sha(tmp) == expected, f"Source checksum mismatch: {uri}")
         tmp.replace(dest)
 
-    for relative, expected in metadata_files().items():
+    for relative, expected in metadata_files(policies).items():
         copy(f"{BUCKET}/{relative}", root / relative, expected)
-    for row in POLICIES.values():
+    for row in policies.values():
         copy(row["uri"], policy_path(root, row), row["sha256"])
 
 
-def validate_metadata(root):
+def validate_metadata(root, policies=POLICIES):
     files = {
-        name: checked_json(root / name, expected) for name, expected in metadata_files().items()
+        name: checked_json(root / name, expected)
+        for name, expected in metadata_files(policies).items()
     }
     original, resumed = [
         {r["seed"]: r for r in files[f"{run}/analysis/seed_summary.json"]} for run in SUMMARIES
@@ -108,7 +113,7 @@ def validate_metadata(root):
         link = after["continuation_source"]
         frozen = PLAN["study_c"]["rich_continuation_by_seed"][str(s)]
         require(
-            link["run_id"] == POLICIES[f"vr13_48h_s{s}"]["source_run"]
+            link["run_id"] == policies[f"vr13_48h_s{s}"]["source_run"]
             and link["manifest_sha256"]
             == before["final_training_state_sha256"]
             == frozen["source_48h_manifest_sha256"]
@@ -120,8 +125,8 @@ def validate_metadata(root):
             and link["nodes_touched"]
             == before["final_nodes_touched"]
             == frozen["source_nodes_touched"]
-            and before["final_policy_sha256"] == POLICIES[f"vr13_48h_s{s}"]["sha256"]
-            and after["final_policy_sha256"] == POLICIES[f"vr13_72h_s{s}"]["sha256"]
+            and before["final_policy_sha256"] == policies[f"vr13_48h_s{s}"]["sha256"]
+            and after["final_policy_sha256"] == policies[f"vr13_72h_s{s}"]["sha256"]
             and before["final_training_state_verified"]
             and after["final_training_state_verified"],
             f"Broken Experiment 8 continuation for seed {s}",
@@ -129,14 +134,14 @@ def validate_metadata(root):
     return files
 
 
-def validate_sources(root, metadata):
+def validate_sources(root, metadata, policies=POLICIES):
     from fhp_vr_deep.game import serialisable_game_definition
     from fhp_vr_deep.rich_ae import provenance
     from vr_deep_cfr.policy_snapshots import load_policy_snapshot_payload
 
     provenance()
-    files = validate_metadata(metadata)
-    for label, row in POLICIES.items():
+    files = validate_metadata(metadata, policies)
+    for label, row in policies.items():
         path = policy_path(root, row)
         m = files[row["manifest_uri"].removeprefix(BUCKET + "/")]
         require(
@@ -169,15 +174,15 @@ def validate_sources(root, metadata):
         )
 
 
-def stream_seed(key, shard, smoke):
+def stream_seed(key, shard, smoke, namespace=PROTOCOL):
     mode = "smoke" if smoke else "production"
-    value = f"vr14-v1|{mode}|{key}|{shard}".encode()
+    value = f"{namespace}|{mode}|{key}|{shard}".encode()
     return int(hashlib.sha256(value).hexdigest()[:15], 16)
 
 
-def tasks(root, smoke):
+def tasks(root, smoke, plan=PLAN):
     result = []
-    for match in PLAN["matches"]:
+    for match in plan["matches"]:
         for k in range(1 if smoke else match["shards"]):
             result.append(
                 {
@@ -189,8 +194,10 @@ def tasks(root, smoke):
                     "path": str(root.resolve()),
                     "shard": k,
                     "smoke": smoke,
-                    "count": 2 if smoke else PLAN["pairs_per_shard"],
-                    "seed": stream_seed(match["stream_key"], k, smoke),
+                    "count": 2 if smoke else plan["pairs_per_shard"],
+                    "seed": stream_seed(
+                        match["stream_key"], k, smoke, plan.get("protocol", PROTOCOL)
+                    ),
                 }
             )
     return result

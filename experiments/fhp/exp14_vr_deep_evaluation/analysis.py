@@ -5,7 +5,7 @@ from itertools import combinations
 import numpy as np
 from scipy.stats import norm, t
 
-from .protocol import HOURS, MATCHED, PLAN, POLICIES, RULES, SEEDS, require
+from .protocol import HOURS, MATCHED, PLAN, RULES, SEEDS, require
 
 PRIMARY = PLAN["primary_contrasts"]
 DRAW_COUNT = PLAN["intervals"]["bootstrap_draws"]
@@ -153,25 +153,31 @@ def assess_late(rows):
     return out
 
 
-def analyse(matches, paired, *, smoke):
+def analyse(matches, paired, *, smoke, plan=PLAN):
+    group = plan.get("group", 11)
     levels, changes, raw_changes = rule_scores(paired)
     index = {(r["policy_a"], r["opponent"]): r for r in matches}
-    require(len(index) == len(PLAN["matches"]), "Duplicate or incomplete matchups")
+    require(len(matches) == len(index) == len(plan["matches"]), "Duplicate or incomplete matchups")
     w = bootstrap_weights()
     temporal = [
-        matrix_score(index, (11, h), (11, earlier), w) for earlier, h in combinations(HOURS, 2)
+        matrix_score(index, (group, h), (group, earlier), w)
+        for earlier, h in combinations(HOURS, 2)
     ]
-    algorithms = [
-        matrix_score(index, (a, h), (b, h), w) for h in MATCHED for a, b in combinations(GROUPS, 2)
-    ]
+    algorithms = []
+    if "algorithm" in plan["pairs_by_kind"]:
+        algorithms = [
+            matrix_score(index, (a, h), (b, h), w)
+            for h in MATCHED
+            for a, b in combinations(GROUPS, 2)
+        ]
     rows = {r["name"]: r for r in changes + temporal + algorithms}
     totals = {
         kind: sum(r["pairs"] for r in matches if r["kind"] == kind)
-        for kind in PLAN["pairs_by_kind"]
+        for kind in plan["pairs_by_kind"]
     }
-    require(smoke or totals == PLAN["pairs_by_kind"], "Unexpected production budget")
+    require(smoke or totals == plan["pairs_by_kind"], "Unexpected production budget")
     summary = {
-        "experiment": 14,
+        "experiment": plan.get("experiment", 14),
         "smoke": smoke,
         "strength_evidence": not smoke,
         "exact_exploitability": False,
@@ -184,11 +190,9 @@ def analyse(matches, paired, *, smoke):
         "rule_scores": levels,
         "rule_changes": changes,
         "temporal": temporal,
-        "algorithm": algorithms,
-        "round_robin": round_robin(algorithms),
-        "primary": [rows[k] for k in PRIMARY],
+        "primary": [rows[k] for k in plan["primary_contrasts"]],
         "late_training": {} if smoke else assess_late(rows),
-        "intervals": PLAN["intervals"],
+        "intervals": plan["intervals"],
         "training": [
             {
                 "policy": key,
@@ -201,7 +205,11 @@ def analyse(matches, paired, *, smoke):
                 "iterations": v["iterations"],
                 "source_run": v["source_run"],
             }
-            for key, v in POLICIES.items()
+            for key, v in plan["policies"].items()
         ],
     }
+    if algorithms:
+        summary.update(algorithm=algorithms, round_robin=round_robin(algorithms))
+    else:
+        summary.update(group=group, configuration=plan["configuration"])
     return summary, raw_changes
