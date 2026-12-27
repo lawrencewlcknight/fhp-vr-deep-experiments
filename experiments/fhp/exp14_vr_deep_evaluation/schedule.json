@@ -1,0 +1,3136 @@
+{
+  "status": "proposal",
+  "study": "FHP VR-Deep Experiment 14",
+  "project": "praxis-citron-391817",
+  "region": "us-central1",
+  "output_bucket": "gs://praxis-citron-391817-fhp-vr-deep-results",
+  "output_bucket_region": "europe-west1",
+  "suite_commit": "1949780a0ff7125452a2d043dfe6e63536726e74",
+  "rule_agents": [
+    "candid_statistician",
+    "loose_aggressive",
+    "loose_passive",
+    "tight_passive",
+    "tight_aggressive"
+  ],
+  "metric": "policy A seat-averaged net mbb/hand",
+  "primary_contrasts": [
+    "rule_suite_72h_minus_48h",
+    "temporal_72h_vs_48h",
+    "algorithm_11_vs_12_at_72h",
+    "algorithm_11_vs_13_at_72h",
+    "algorithm_12_vs_13_at_72h"
+  ],
+  "proposed_practical_margin_mbb_per_hand": 10,
+  "pairs_per_shard": 5000,
+  "stream_protocol": "For each zero-based shard index k take the first 15 hex digits of SHA256 of the UTF-8 string vr14-v1|production|{stream_key}|{k} as a hexadecimal integer. Feed the result to the suite duplicate_samples split chance and action generator. Smoke uses smoke in place of production.",
+  "pairs_by_kind": {
+    "rule": 450000,
+    "temporal": 6750000,
+    "algorithm": 8100000
+  },
+  "scored_duplicate_pairs": 15300000,
+  "scored_hands": 30600000,
+  "shards": 3060,
+  "policies": {
+    "vr11_12h_s0": {
+      "experiment": 11,
+      "source_run": "vr11-paper72-20261220-131644",
+      "algorithm_id": "paper_fhp_vr_deep_dcfr_plus_ray8_72h",
+      "seed": 0,
+      "hours": 12,
+      "active_seconds": 43321.78738593901,
+      "episodes": 3980000,
+      "nodes": 41010412,
+      "iterations": 199,
+      "uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr11-paper72-20261220-131644/workers/task_000_paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_0/checkpoints/paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_0_time_12h.pt",
+      "sha256": "eb1023f305d9df10a6cd592627aeeb20af900422a2f4e9395323d9df2f428fa7",
+      "size_bytes": 238893,
+      "manifest_uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr11-paper72-20261220-131644/workers/task_000_paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_0/run_manifest.json",
+      "manifest_sha256": "80e9efc9b9b663436c7fedd6adb20b6d9a14b4d3cda46f9891d5748cb6e463f4",
+      "training_commit": "2d5316e50acd7f9d2631a28ccea154a981c17535",
+      "training_config_sha256": "dc84502b15bf1ab5b8e2ced90368001a1afb69d805192692682994085b9abfd5",
+      "source_experiment": 11
+    },
+    "vr11_24h_s0": {
+      "experiment": 11,
+      "source_run": "vr11-paper72-20261220-131644",
+      "algorithm_id": "paper_fhp_vr_deep_dcfr_plus_ray8_72h",
+      "seed": 0,
+      "hours": 24,
+      "active_seconds": 86539.10181746594,
+      "episodes": 7940000,
+      "nodes": 80533202,
+      "iterations": 397,
+      "uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr11-paper72-20261220-131644/workers/task_000_paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_0/checkpoints/paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_0_time_24h.pt",
+      "sha256": "f53f73a6ef6d8a41f2906b01d287cae77246e108e78bf807e9e684d5a830f0f7",
+      "size_bytes": 238893,
+      "manifest_uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr11-paper72-20261220-131644/workers/task_000_paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_0/run_manifest.json",
+      "manifest_sha256": "80e9efc9b9b663436c7fedd6adb20b6d9a14b4d3cda46f9891d5748cb6e463f4",
+      "training_commit": "2d5316e50acd7f9d2631a28ccea154a981c17535",
+      "training_config_sha256": "dc84502b15bf1ab5b8e2ced90368001a1afb69d805192692682994085b9abfd5",
+      "source_experiment": 11
+    },
+    "vr11_36h_s0": {
+      "experiment": 11,
+      "source_run": "vr11-paper72-20261220-131644",
+      "algorithm_id": "paper_fhp_vr_deep_dcfr_plus_ray8_72h",
+      "seed": 0,
+      "hours": 36,
+      "active_seconds": 129780.11312029778,
+      "episodes": 11940000,
+      "nodes": 120186862,
+      "iterations": 597,
+      "uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr11-paper72-20261220-131644/workers/task_000_paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_0/checkpoints/paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_0_time_36h.pt",
+      "sha256": "62b9ddccc25ad242f461dbc42ff17369e32d26744c15975ec4f6aefd16f844de",
+      "size_bytes": 238893,
+      "manifest_uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr11-paper72-20261220-131644/workers/task_000_paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_0/run_manifest.json",
+      "manifest_sha256": "80e9efc9b9b663436c7fedd6adb20b6d9a14b4d3cda46f9891d5748cb6e463f4",
+      "training_commit": "2d5316e50acd7f9d2631a28ccea154a981c17535",
+      "training_config_sha256": "dc84502b15bf1ab5b8e2ced90368001a1afb69d805192692682994085b9abfd5",
+      "source_experiment": 11
+    },
+    "vr11_48h_s0": {
+      "experiment": 11,
+      "source_run": "vr11-paper72-20261220-131644",
+      "algorithm_id": "paper_fhp_vr_deep_dcfr_plus_ray8_72h",
+      "seed": 0,
+      "hours": 48,
+      "active_seconds": 172839.70187443704,
+      "episodes": 15940000,
+      "nodes": 159899565,
+      "iterations": 797,
+      "uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr11-paper72-20261220-131644/workers/task_000_paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_0/checkpoints/paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_0_time_48h.pt",
+      "sha256": "05798c44ad76827ef44e94c1d64be07fb7b9a5335198f216ecb6e83dc8e0282c",
+      "size_bytes": 238893,
+      "manifest_uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr11-paper72-20261220-131644/workers/task_000_paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_0/run_manifest.json",
+      "manifest_sha256": "80e9efc9b9b663436c7fedd6adb20b6d9a14b4d3cda46f9891d5748cb6e463f4",
+      "training_commit": "2d5316e50acd7f9d2631a28ccea154a981c17535",
+      "training_config_sha256": "dc84502b15bf1ab5b8e2ced90368001a1afb69d805192692682994085b9abfd5",
+      "source_experiment": 11
+    },
+    "vr11_60h_s0": {
+      "experiment": 11,
+      "source_run": "vr11-paper72-20261220-131644",
+      "algorithm_id": "paper_fhp_vr_deep_dcfr_plus_ray8_72h",
+      "seed": 0,
+      "hours": 60,
+      "active_seconds": 216164.3489440533,
+      "episodes": 19960000,
+      "nodes": 199979344,
+      "iterations": 998,
+      "uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr11-paper72-20261220-131644/workers/task_000_paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_0/checkpoints/paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_0_time_60h.pt",
+      "sha256": "174f703fae05d01f4487f04d1612c01609be4f4c1b37faf8c17ed9a7d363e8c4",
+      "size_bytes": 238893,
+      "manifest_uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr11-paper72-20261220-131644/workers/task_000_paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_0/run_manifest.json",
+      "manifest_sha256": "80e9efc9b9b663436c7fedd6adb20b6d9a14b4d3cda46f9891d5748cb6e463f4",
+      "training_commit": "2d5316e50acd7f9d2631a28ccea154a981c17535",
+      "training_config_sha256": "dc84502b15bf1ab5b8e2ced90368001a1afb69d805192692682994085b9abfd5",
+      "source_experiment": 11
+    },
+    "vr11_72h_s0": {
+      "experiment": 11,
+      "source_run": "vr11-paper72-20261220-131644",
+      "algorithm_id": "paper_fhp_vr_deep_dcfr_plus_ray8_72h",
+      "seed": 0,
+      "hours": 72,
+      "active_seconds": 259227.38356694413,
+      "episodes": 23980000,
+      "nodes": 240205874,
+      "iterations": 1199,
+      "uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr11-paper72-20261220-131644/workers/task_000_paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_0/checkpoints/paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_0_time_72h.pt",
+      "sha256": "5106f54e6d2cf943b521e4c9dbc89a206e9de998e448b22b1e094c1afcc45d70",
+      "size_bytes": 238893,
+      "manifest_uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr11-paper72-20261220-131644/workers/task_000_paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_0/run_manifest.json",
+      "manifest_sha256": "80e9efc9b9b663436c7fedd6adb20b6d9a14b4d3cda46f9891d5748cb6e463f4",
+      "training_commit": "2d5316e50acd7f9d2631a28ccea154a981c17535",
+      "training_config_sha256": "dc84502b15bf1ab5b8e2ced90368001a1afb69d805192692682994085b9abfd5",
+      "source_experiment": 11
+    },
+    "vr11_12h_s1": {
+      "experiment": 11,
+      "source_run": "vr11-paper72-20261220-131644",
+      "algorithm_id": "paper_fhp_vr_deep_dcfr_plus_ray8_72h",
+      "seed": 1,
+      "hours": 12,
+      "active_seconds": 43328.15855091902,
+      "episodes": 4120000,
+      "nodes": 42113370,
+      "iterations": 206,
+      "uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr11-paper72-20261220-131644/workers/task_001_paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_1/checkpoints/paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_1_time_12h.pt",
+      "sha256": "16389939b0f9cc1caf50b033249d416c149634117f31c93f279fb5cd2911ee38",
+      "size_bytes": 238893,
+      "manifest_uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr11-paper72-20261220-131644/workers/task_001_paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_1/run_manifest.json",
+      "manifest_sha256": "c27d41e406c2bf05646ff2a8dca473c57a9a4bb791222222b361ca305fa707fb",
+      "training_commit": "2d5316e50acd7f9d2631a28ccea154a981c17535",
+      "training_config_sha256": "dc84502b15bf1ab5b8e2ced90368001a1afb69d805192692682994085b9abfd5",
+      "source_experiment": 11
+    },
+    "vr11_24h_s1": {
+      "experiment": 11,
+      "source_run": "vr11-paper72-20261220-131644",
+      "algorithm_id": "paper_fhp_vr_deep_dcfr_plus_ray8_72h",
+      "seed": 1,
+      "hours": 24,
+      "active_seconds": 86453.018247616,
+      "episodes": 8260000,
+      "nodes": 83598476,
+      "iterations": 413,
+      "uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr11-paper72-20261220-131644/workers/task_001_paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_1/checkpoints/paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_1_time_24h.pt",
+      "sha256": "c33cf7dd66e5cbfb92010ac5d55ae2725a6b64927d654b7e6b8eadce46f7ed58",
+      "size_bytes": 238893,
+      "manifest_uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr11-paper72-20261220-131644/workers/task_001_paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_1/run_manifest.json",
+      "manifest_sha256": "c27d41e406c2bf05646ff2a8dca473c57a9a4bb791222222b361ca305fa707fb",
+      "training_commit": "2d5316e50acd7f9d2631a28ccea154a981c17535",
+      "training_config_sha256": "dc84502b15bf1ab5b8e2ced90368001a1afb69d805192692682994085b9abfd5",
+      "source_experiment": 11
+    },
+    "vr11_36h_s1": {
+      "experiment": 11,
+      "source_run": "vr11-paper72-20261220-131644",
+      "algorithm_id": "paper_fhp_vr_deep_dcfr_plus_ray8_72h",
+      "seed": 1,
+      "hours": 36,
+      "active_seconds": 129704.6372629981,
+      "episodes": 12460000,
+      "nodes": 125618515,
+      "iterations": 623,
+      "uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr11-paper72-20261220-131644/workers/task_001_paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_1/checkpoints/paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_1_time_36h.pt",
+      "sha256": "de51566036342255ed50c8ff6c26451237f607b1c7036ac9fa0541ff8ccceb87",
+      "size_bytes": 238893,
+      "manifest_uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr11-paper72-20261220-131644/workers/task_001_paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_1/run_manifest.json",
+      "manifest_sha256": "c27d41e406c2bf05646ff2a8dca473c57a9a4bb791222222b361ca305fa707fb",
+      "training_commit": "2d5316e50acd7f9d2631a28ccea154a981c17535",
+      "training_config_sha256": "dc84502b15bf1ab5b8e2ced90368001a1afb69d805192692682994085b9abfd5",
+      "source_experiment": 11
+    },
+    "vr11_48h_s1": {
+      "experiment": 11,
+      "source_run": "vr11-paper72-20261220-131644",
+      "algorithm_id": "paper_fhp_vr_deep_dcfr_plus_ray8_72h",
+      "seed": 1,
+      "hours": 48,
+      "active_seconds": 172977.44614314623,
+      "episodes": 16580000,
+      "nodes": 167003139,
+      "iterations": 829,
+      "uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr11-paper72-20261220-131644/workers/task_001_paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_1/checkpoints/paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_1_time_48h.pt",
+      "sha256": "e3a88b953f7bd77e6b0b4662f85d928f25630efc726393da38d288a0d15d601b",
+      "size_bytes": 238893,
+      "manifest_uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr11-paper72-20261220-131644/workers/task_001_paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_1/run_manifest.json",
+      "manifest_sha256": "c27d41e406c2bf05646ff2a8dca473c57a9a4bb791222222b361ca305fa707fb",
+      "training_commit": "2d5316e50acd7f9d2631a28ccea154a981c17535",
+      "training_config_sha256": "dc84502b15bf1ab5b8e2ced90368001a1afb69d805192692682994085b9abfd5",
+      "source_experiment": 11
+    },
+    "vr11_60h_s1": {
+      "experiment": 11,
+      "source_run": "vr11-paper72-20261220-131644",
+      "algorithm_id": "paper_fhp_vr_deep_dcfr_plus_ray8_72h",
+      "seed": 1,
+      "hours": 60,
+      "active_seconds": 216195.70260837235,
+      "episodes": 20680000,
+      "nodes": 208486172,
+      "iterations": 1034,
+      "uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr11-paper72-20261220-131644/workers/task_001_paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_1/checkpoints/paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_1_time_60h.pt",
+      "sha256": "f5b2d004656059ba90e7f859eef28398d62c962256e6cb387f6f86ab8c318c55",
+      "size_bytes": 238893,
+      "manifest_uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr11-paper72-20261220-131644/workers/task_001_paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_1/run_manifest.json",
+      "manifest_sha256": "c27d41e406c2bf05646ff2a8dca473c57a9a4bb791222222b361ca305fa707fb",
+      "training_commit": "2d5316e50acd7f9d2631a28ccea154a981c17535",
+      "training_config_sha256": "dc84502b15bf1ab5b8e2ced90368001a1afb69d805192692682994085b9abfd5",
+      "source_experiment": 11
+    },
+    "vr11_72h_s1": {
+      "experiment": 11,
+      "source_run": "vr11-paper72-20261220-131644",
+      "algorithm_id": "paper_fhp_vr_deep_dcfr_plus_ray8_72h",
+      "seed": 1,
+      "hours": 72,
+      "active_seconds": 259305.67206218233,
+      "episodes": 24740000,
+      "nodes": 249632339,
+      "iterations": 1237,
+      "uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr11-paper72-20261220-131644/workers/task_001_paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_1/checkpoints/paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_1_time_72h.pt",
+      "sha256": "468ad36fb41d2dcdf1e1a4a5dbf9641e4d37f01820ae2e395a76dc9c127120cc",
+      "size_bytes": 238893,
+      "manifest_uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr11-paper72-20261220-131644/workers/task_001_paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_1/run_manifest.json",
+      "manifest_sha256": "c27d41e406c2bf05646ff2a8dca473c57a9a4bb791222222b361ca305fa707fb",
+      "training_commit": "2d5316e50acd7f9d2631a28ccea154a981c17535",
+      "training_config_sha256": "dc84502b15bf1ab5b8e2ced90368001a1afb69d805192692682994085b9abfd5",
+      "source_experiment": 11
+    },
+    "vr11_12h_s2": {
+      "experiment": 11,
+      "source_run": "vr11-paper72-20261220-131644",
+      "algorithm_id": "paper_fhp_vr_deep_dcfr_plus_ray8_72h",
+      "seed": 2,
+      "hours": 12,
+      "active_seconds": 43369.44166248498,
+      "episodes": 3840000,
+      "nodes": 39450773,
+      "iterations": 192,
+      "uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr11-paper72-20261220-131644/workers/task_002_paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_2/checkpoints/paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_2_time_12h.pt",
+      "sha256": "879fa5ddb2fa6647b750a92293fd886bde2180959c65411dd70bb2b3927c803c",
+      "size_bytes": 238893,
+      "manifest_uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr11-paper72-20261220-131644/workers/task_002_paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_2/run_manifest.json",
+      "manifest_sha256": "b3666189962826c0ad62145c53e2ad4666ec094922cdfae3b71cb7ceaf8bec28",
+      "training_commit": "2d5316e50acd7f9d2631a28ccea154a981c17535",
+      "training_config_sha256": "dc84502b15bf1ab5b8e2ced90368001a1afb69d805192692682994085b9abfd5",
+      "source_experiment": 11
+    },
+    "vr11_24h_s2": {
+      "experiment": 11,
+      "source_run": "vr11-paper72-20261220-131644",
+      "algorithm_id": "paper_fhp_vr_deep_dcfr_plus_ray8_72h",
+      "seed": 2,
+      "hours": 24,
+      "active_seconds": 86474.94723361706,
+      "episodes": 7540000,
+      "nodes": 76678536,
+      "iterations": 377,
+      "uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr11-paper72-20261220-131644/workers/task_002_paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_2/checkpoints/paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_2_time_24h.pt",
+      "sha256": "4b08e1f52ceb1683073ddf670f12bb9f757ff1865d49ca26ea95640931480e33",
+      "size_bytes": 238893,
+      "manifest_uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr11-paper72-20261220-131644/workers/task_002_paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_2/run_manifest.json",
+      "manifest_sha256": "b3666189962826c0ad62145c53e2ad4666ec094922cdfae3b71cb7ceaf8bec28",
+      "training_commit": "2d5316e50acd7f9d2631a28ccea154a981c17535",
+      "training_config_sha256": "dc84502b15bf1ab5b8e2ced90368001a1afb69d805192692682994085b9abfd5",
+      "source_experiment": 11
+    },
+    "vr11_36h_s2": {
+      "experiment": 11,
+      "source_run": "vr11-paper72-20261220-131644",
+      "algorithm_id": "paper_fhp_vr_deep_dcfr_plus_ray8_72h",
+      "seed": 2,
+      "hours": 36,
+      "active_seconds": 129684.40258810013,
+      "episodes": 11400000,
+      "nodes": 115288076,
+      "iterations": 570,
+      "uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr11-paper72-20261220-131644/workers/task_002_paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_2/checkpoints/paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_2_time_36h.pt",
+      "sha256": "d1bf77a434274150c9ae5540d95da72225bfb20b3f6949f8b43accc35f9edd79",
+      "size_bytes": 238893,
+      "manifest_uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr11-paper72-20261220-131644/workers/task_002_paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_2/run_manifest.json",
+      "manifest_sha256": "b3666189962826c0ad62145c53e2ad4666ec094922cdfae3b71cb7ceaf8bec28",
+      "training_commit": "2d5316e50acd7f9d2631a28ccea154a981c17535",
+      "training_config_sha256": "dc84502b15bf1ab5b8e2ced90368001a1afb69d805192692682994085b9abfd5",
+      "source_experiment": 11
+    },
+    "vr11_48h_s2": {
+      "experiment": 11,
+      "source_run": "vr11-paper72-20261220-131644",
+      "algorithm_id": "paper_fhp_vr_deep_dcfr_plus_ray8_72h",
+      "seed": 2,
+      "hours": 48,
+      "active_seconds": 172909.23900083837,
+      "episodes": 15380000,
+      "nodes": 155098857,
+      "iterations": 769,
+      "uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr11-paper72-20261220-131644/workers/task_002_paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_2/checkpoints/paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_2_time_48h.pt",
+      "sha256": "9410d694a977e2f3a03379359f52e6bb88e110aa612ab4296cc2a36487f49abe",
+      "size_bytes": 238893,
+      "manifest_uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr11-paper72-20261220-131644/workers/task_002_paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_2/run_manifest.json",
+      "manifest_sha256": "b3666189962826c0ad62145c53e2ad4666ec094922cdfae3b71cb7ceaf8bec28",
+      "training_commit": "2d5316e50acd7f9d2631a28ccea154a981c17535",
+      "training_config_sha256": "dc84502b15bf1ab5b8e2ced90368001a1afb69d805192692682994085b9abfd5",
+      "source_experiment": 11
+    },
+    "vr11_60h_s2": {
+      "experiment": 11,
+      "source_run": "vr11-paper72-20261220-131644",
+      "algorithm_id": "paper_fhp_vr_deep_dcfr_plus_ray8_72h",
+      "seed": 2,
+      "hours": 60,
+      "active_seconds": 216055.08855184744,
+      "episodes": 19340000,
+      "nodes": 195032340,
+      "iterations": 967,
+      "uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr11-paper72-20261220-131644/workers/task_002_paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_2/checkpoints/paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_2_time_60h.pt",
+      "sha256": "0d218a24207e8c18dfa1bdabe8b1bb134d3fdc2e06d94e201cec4a56475f143f",
+      "size_bytes": 238893,
+      "manifest_uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr11-paper72-20261220-131644/workers/task_002_paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_2/run_manifest.json",
+      "manifest_sha256": "b3666189962826c0ad62145c53e2ad4666ec094922cdfae3b71cb7ceaf8bec28",
+      "training_commit": "2d5316e50acd7f9d2631a28ccea154a981c17535",
+      "training_config_sha256": "dc84502b15bf1ab5b8e2ced90368001a1afb69d805192692682994085b9abfd5",
+      "source_experiment": 11
+    },
+    "vr11_72h_s2": {
+      "experiment": 11,
+      "source_run": "vr11-paper72-20261220-131644",
+      "algorithm_id": "paper_fhp_vr_deep_dcfr_plus_ray8_72h",
+      "seed": 2,
+      "hours": 72,
+      "active_seconds": 259401.9222874376,
+      "episodes": 23320000,
+      "nodes": 235280795,
+      "iterations": 1166,
+      "uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr11-paper72-20261220-131644/workers/task_002_paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_2/checkpoints/paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_2_time_72h.pt",
+      "sha256": "c26d2ea0fda0e8060be8ada5822e8125764ea58c92cfd15dd9f31c51169f7303",
+      "size_bytes": 238893,
+      "manifest_uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr11-paper72-20261220-131644/workers/task_002_paper_fhp_vr_deep_dcfr_plus_ray8_72h_seed_2/run_manifest.json",
+      "manifest_sha256": "b3666189962826c0ad62145c53e2ad4666ec094922cdfae3b71cb7ceaf8bec28",
+      "training_commit": "2d5316e50acd7f9d2631a28ccea154a981c17535",
+      "training_config_sha256": "dc84502b15bf1ab5b8e2ced90368001a1afb69d805192692682994085b9abfd5",
+      "source_experiment": 11
+    },
+    "vr12_24h_s0": {
+      "experiment": 12,
+      "source_run": "vr12-paper72-20261220-131651",
+      "algorithm_id": "paper_fhp_vr_deep_pdcfr_plus_ray8_72h",
+      "seed": 0,
+      "hours": 24,
+      "active_seconds": 86604.05089342778,
+      "episodes": 8420000,
+      "nodes": 85295361,
+      "iterations": 421,
+      "uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr12-paper72-20261220-131651/workers/task_000_paper_fhp_vr_deep_pdcfr_plus_ray8_72h_seed_0/checkpoints/paper_fhp_vr_deep_pdcfr_plus_ray8_72h_seed_0_time_24h.pt",
+      "sha256": "52b4c824d5c0cb42b79b82b62bb0ab4cb061c2dcfc7a1b755709fae34ceed40a",
+      "size_bytes": 238907,
+      "manifest_uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr12-paper72-20261220-131651/workers/task_000_paper_fhp_vr_deep_pdcfr_plus_ray8_72h_seed_0/run_manifest.json",
+      "manifest_sha256": "25d25781159d23ebf1aef383eb859d1de8c8127371f1eb1ef2078fe2a4932144",
+      "training_commit": "2d5316e50acd7f9d2631a28ccea154a981c17535",
+      "training_config_sha256": "a62ec2bdd6711b6312213109f6ffd586902abe6eff5e8938622467b293929eeb",
+      "source_experiment": 12
+    },
+    "vr12_48h_s0": {
+      "experiment": 12,
+      "source_run": "vr12-paper72-20261220-131651",
+      "algorithm_id": "paper_fhp_vr_deep_pdcfr_plus_ray8_72h",
+      "seed": 0,
+      "hours": 48,
+      "active_seconds": 172896.69458458954,
+      "episodes": 16640000,
+      "nodes": 166652190,
+      "iterations": 832,
+      "uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr12-paper72-20261220-131651/workers/task_000_paper_fhp_vr_deep_pdcfr_plus_ray8_72h_seed_0/checkpoints/paper_fhp_vr_deep_pdcfr_plus_ray8_72h_seed_0_time_48h.pt",
+      "sha256": "452051c272022a34d12f9e4f5469b908cbffc5e37657f0012a16ba5539430a5e",
+      "size_bytes": 238907,
+      "manifest_uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr12-paper72-20261220-131651/workers/task_000_paper_fhp_vr_deep_pdcfr_plus_ray8_72h_seed_0/run_manifest.json",
+      "manifest_sha256": "25d25781159d23ebf1aef383eb859d1de8c8127371f1eb1ef2078fe2a4932144",
+      "training_commit": "2d5316e50acd7f9d2631a28ccea154a981c17535",
+      "training_config_sha256": "a62ec2bdd6711b6312213109f6ffd586902abe6eff5e8938622467b293929eeb",
+      "source_experiment": 12
+    },
+    "vr12_72h_s0": {
+      "experiment": 12,
+      "source_run": "vr12-paper72-20261220-131651",
+      "algorithm_id": "paper_fhp_vr_deep_pdcfr_plus_ray8_72h",
+      "seed": 0,
+      "hours": 72,
+      "active_seconds": 259387.77470415278,
+      "episodes": 25000000,
+      "nodes": 249904230,
+      "iterations": 1250,
+      "uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr12-paper72-20261220-131651/workers/task_000_paper_fhp_vr_deep_pdcfr_plus_ray8_72h_seed_0/checkpoints/paper_fhp_vr_deep_pdcfr_plus_ray8_72h_seed_0_time_72h.pt",
+      "sha256": "3b70fa6c4847f86fe4c56304db2dba9c8831ba9273021d524db42b663f59e333",
+      "size_bytes": 238907,
+      "manifest_uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr12-paper72-20261220-131651/workers/task_000_paper_fhp_vr_deep_pdcfr_plus_ray8_72h_seed_0/run_manifest.json",
+      "manifest_sha256": "25d25781159d23ebf1aef383eb859d1de8c8127371f1eb1ef2078fe2a4932144",
+      "training_commit": "2d5316e50acd7f9d2631a28ccea154a981c17535",
+      "training_config_sha256": "a62ec2bdd6711b6312213109f6ffd586902abe6eff5e8938622467b293929eeb",
+      "source_experiment": 12
+    },
+    "vr12_24h_s1": {
+      "experiment": 12,
+      "source_run": "vr12-paper72-20261220-131651",
+      "algorithm_id": "paper_fhp_vr_deep_pdcfr_plus_ray8_72h",
+      "seed": 1,
+      "hours": 24,
+      "active_seconds": 86517.30255738787,
+      "episodes": 8680000,
+      "nodes": 87726350,
+      "iterations": 434,
+      "uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr12-paper72-20261220-131651/workers/task_001_paper_fhp_vr_deep_pdcfr_plus_ray8_72h_seed_1/checkpoints/paper_fhp_vr_deep_pdcfr_plus_ray8_72h_seed_1_time_24h.pt",
+      "sha256": "933e3611f21e58451495c664725ad3e141545dda0ea02bd59a710f6f3b6fcbe1",
+      "size_bytes": 238907,
+      "manifest_uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr12-paper72-20261220-131651/workers/task_001_paper_fhp_vr_deep_pdcfr_plus_ray8_72h_seed_1/run_manifest.json",
+      "manifest_sha256": "007fe5176d2327d3a98aed4bb7a4f706cb1e19119757c5d18cb4021f04520074",
+      "training_commit": "2d5316e50acd7f9d2631a28ccea154a981c17535",
+      "training_config_sha256": "a62ec2bdd6711b6312213109f6ffd586902abe6eff5e8938622467b293929eeb",
+      "source_experiment": 12
+    },
+    "vr12_48h_s1": {
+      "experiment": 12,
+      "source_run": "vr12-paper72-20261220-131651",
+      "algorithm_id": "paper_fhp_vr_deep_pdcfr_plus_ray8_72h",
+      "seed": 1,
+      "hours": 48,
+      "active_seconds": 172990.9461264211,
+      "episodes": 16980000,
+      "nodes": 169909652,
+      "iterations": 849,
+      "uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr12-paper72-20261220-131651/workers/task_001_paper_fhp_vr_deep_pdcfr_plus_ray8_72h_seed_1/checkpoints/paper_fhp_vr_deep_pdcfr_plus_ray8_72h_seed_1_time_48h.pt",
+      "sha256": "a46811263df9dcda704b0e6209505aed763c3860d009785756ebbabc8b898319",
+      "size_bytes": 238907,
+      "manifest_uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr12-paper72-20261220-131651/workers/task_001_paper_fhp_vr_deep_pdcfr_plus_ray8_72h_seed_1/run_manifest.json",
+      "manifest_sha256": "007fe5176d2327d3a98aed4bb7a4f706cb1e19119757c5d18cb4021f04520074",
+      "training_commit": "2d5316e50acd7f9d2631a28ccea154a981c17535",
+      "training_config_sha256": "a62ec2bdd6711b6312213109f6ffd586902abe6eff5e8938622467b293929eeb",
+      "source_experiment": 12
+    },
+    "vr12_72h_s1": {
+      "experiment": 12,
+      "source_run": "vr12-paper72-20261220-131651",
+      "algorithm_id": "paper_fhp_vr_deep_pdcfr_plus_ray8_72h",
+      "seed": 1,
+      "hours": 72,
+      "active_seconds": 259366.35831235422,
+      "episodes": 25160000,
+      "nodes": 252120600,
+      "iterations": 1258,
+      "uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr12-paper72-20261220-131651/workers/task_001_paper_fhp_vr_deep_pdcfr_plus_ray8_72h_seed_1/checkpoints/paper_fhp_vr_deep_pdcfr_plus_ray8_72h_seed_1_time_72h.pt",
+      "sha256": "058b6fad169b87f5a09108ff62bd98adb02c483272080dcbb56fbacbb791768d",
+      "size_bytes": 238907,
+      "manifest_uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr12-paper72-20261220-131651/workers/task_001_paper_fhp_vr_deep_pdcfr_plus_ray8_72h_seed_1/run_manifest.json",
+      "manifest_sha256": "007fe5176d2327d3a98aed4bb7a4f706cb1e19119757c5d18cb4021f04520074",
+      "training_commit": "2d5316e50acd7f9d2631a28ccea154a981c17535",
+      "training_config_sha256": "a62ec2bdd6711b6312213109f6ffd586902abe6eff5e8938622467b293929eeb",
+      "source_experiment": 12
+    },
+    "vr12_24h_s2": {
+      "experiment": 12,
+      "source_run": "vr12-paper72-20261220-131651",
+      "algorithm_id": "paper_fhp_vr_deep_pdcfr_plus_ray8_72h",
+      "seed": 2,
+      "hours": 24,
+      "active_seconds": 86552.18300959197,
+      "episodes": 8960000,
+      "nodes": 90751468,
+      "iterations": 448,
+      "uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr12-paper72-20261220-131651/workers/task_002_paper_fhp_vr_deep_pdcfr_plus_ray8_72h_seed_2/checkpoints/paper_fhp_vr_deep_pdcfr_plus_ray8_72h_seed_2_time_24h.pt",
+      "sha256": "f5481d2f4b211d4a383d5702e1f828d1fd2e2dc16557edfebeef09ba5ad46d21",
+      "size_bytes": 238907,
+      "manifest_uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr12-paper72-20261220-131651/workers/task_002_paper_fhp_vr_deep_pdcfr_plus_ray8_72h_seed_2/run_manifest.json",
+      "manifest_sha256": "e591b9a9f387477f211fdd8a0bd1d59445459140ab34eb0bad95f81ac377f975",
+      "training_commit": "2d5316e50acd7f9d2631a28ccea154a981c17535",
+      "training_config_sha256": "a62ec2bdd6711b6312213109f6ffd586902abe6eff5e8938622467b293929eeb",
+      "source_experiment": 12
+    },
+    "vr12_48h_s2": {
+      "experiment": 12,
+      "source_run": "vr12-paper72-20261220-131651",
+      "algorithm_id": "paper_fhp_vr_deep_pdcfr_plus_ray8_72h",
+      "seed": 2,
+      "hours": 48,
+      "active_seconds": 172944.903731775,
+      "episodes": 17740000,
+      "nodes": 178284967,
+      "iterations": 887,
+      "uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr12-paper72-20261220-131651/workers/task_002_paper_fhp_vr_deep_pdcfr_plus_ray8_72h_seed_2/checkpoints/paper_fhp_vr_deep_pdcfr_plus_ray8_72h_seed_2_time_48h.pt",
+      "sha256": "84ecb52d5f9504db312fd89d0a05324d6ed6d55377722b0ee96ebbd1439decd0",
+      "size_bytes": 238907,
+      "manifest_uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr12-paper72-20261220-131651/workers/task_002_paper_fhp_vr_deep_pdcfr_plus_ray8_72h_seed_2/run_manifest.json",
+      "manifest_sha256": "e591b9a9f387477f211fdd8a0bd1d59445459140ab34eb0bad95f81ac377f975",
+      "training_commit": "2d5316e50acd7f9d2631a28ccea154a981c17535",
+      "training_config_sha256": "a62ec2bdd6711b6312213109f6ffd586902abe6eff5e8938622467b293929eeb",
+      "source_experiment": 12
+    },
+    "vr12_72h_s2": {
+      "experiment": 12,
+      "source_run": "vr12-paper72-20261220-131651",
+      "algorithm_id": "paper_fhp_vr_deep_pdcfr_plus_ray8_72h",
+      "seed": 2,
+      "hours": 72,
+      "active_seconds": 259267.33758378893,
+      "episodes": 26440000,
+      "nodes": 266233161,
+      "iterations": 1322,
+      "uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr12-paper72-20261220-131651/workers/task_002_paper_fhp_vr_deep_pdcfr_plus_ray8_72h_seed_2/checkpoints/paper_fhp_vr_deep_pdcfr_plus_ray8_72h_seed_2_time_72h.pt",
+      "sha256": "6ac83abe4ad803f32d14328145ac8ae9660cd49cdbba85c288d8fcb3c26c2809",
+      "size_bytes": 238907,
+      "manifest_uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr12-paper72-20261220-131651/workers/task_002_paper_fhp_vr_deep_pdcfr_plus_ray8_72h_seed_2/run_manifest.json",
+      "manifest_sha256": "e591b9a9f387477f211fdd8a0bd1d59445459140ab34eb0bad95f81ac377f975",
+      "training_commit": "2d5316e50acd7f9d2631a28ccea154a981c17535",
+      "training_config_sha256": "a62ec2bdd6711b6312213109f6ffd586902abe6eff5e8938622467b293929eeb",
+      "source_experiment": 12
+    },
+    "vr13_24h_s0": {
+      "experiment": 13,
+      "source_experiment": 8,
+      "source_run": "vr8-rich48-20261101-234215",
+      "algorithm_id": "rich_ae_vr_deep_pdcfr_plus_48h",
+      "seed": 0,
+      "hours": 24,
+      "active_seconds": 86520.40403980299,
+      "episodes": 13380000,
+      "nodes": 140294392,
+      "iterations": 669,
+      "uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr8-rich48-20261101-234215/workers/task_000_rich_ae_vr_deep_pdcfr_plus_48h_seed_0/checkpoints/rich_ae_vr_deep_pdcfr_plus_48h_seed_0_time_24h.pt",
+      "sha256": "762771c0332cd54b9f63098f6177f66030be570d4672f42393d48642194a6b99",
+      "size_bytes": 102233,
+      "manifest_uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr8-rich48-20261101-234215/workers/task_000_rich_ae_vr_deep_pdcfr_plus_48h_seed_0/run_manifest.json",
+      "manifest_sha256": "0c0491d5d3e50a4f3548542245a0a8422bf659a4159c7cc086f30a368cbdbe7a",
+      "training_commit": "70abec44561c5e141edf870512ec4237cf9fe4ad",
+      "training_config_sha256": "1938752e0c82490f030fcef7996183148544b7c07107f47287587b718bbc65aa"
+    },
+    "vr13_48h_s0": {
+      "experiment": 13,
+      "source_experiment": 8,
+      "source_run": "vr8-rich48-20261101-234215",
+      "algorithm_id": "rich_ae_vr_deep_pdcfr_plus_48h",
+      "seed": 0,
+      "hours": 48,
+      "active_seconds": 172881.37842786298,
+      "episodes": 26200000,
+      "nodes": 274371228,
+      "iterations": 1310,
+      "uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr8-rich48-20261101-234215/workers/task_000_rich_ae_vr_deep_pdcfr_plus_48h_seed_0/checkpoints/rich_ae_vr_deep_pdcfr_plus_48h_seed_0_time_48h.pt",
+      "sha256": "88a369812b363ca26a3183cee821d7c68a1c5898daec066e1d54e99750c046f1",
+      "size_bytes": 102233,
+      "manifest_uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr8-rich48-20261101-234215/workers/task_000_rich_ae_vr_deep_pdcfr_plus_48h_seed_0/run_manifest.json",
+      "manifest_sha256": "0c0491d5d3e50a4f3548542245a0a8422bf659a4159c7cc086f30a368cbdbe7a",
+      "training_commit": "70abec44561c5e141edf870512ec4237cf9fe4ad",
+      "training_config_sha256": "1938752e0c82490f030fcef7996183148544b7c07107f47287587b718bbc65aa"
+    },
+    "vr13_24h_s1": {
+      "experiment": 13,
+      "source_experiment": 8,
+      "source_run": "vr8-rich48-20261101-234215",
+      "algorithm_id": "rich_ae_vr_deep_pdcfr_plus_48h",
+      "seed": 1,
+      "hours": 24,
+      "active_seconds": 86507.589699163,
+      "episodes": 13180000,
+      "nodes": 138698854,
+      "iterations": 659,
+      "uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr8-rich48-20261101-234215/workers/task_001_rich_ae_vr_deep_pdcfr_plus_48h_seed_1/checkpoints/rich_ae_vr_deep_pdcfr_plus_48h_seed_1_time_24h.pt",
+      "sha256": "c4bce500e7898fe5ef245e7edef88f159ae3714adf9375355354984cd11e55b7",
+      "size_bytes": 102233,
+      "manifest_uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr8-rich48-20261101-234215/workers/task_001_rich_ae_vr_deep_pdcfr_plus_48h_seed_1/run_manifest.json",
+      "manifest_sha256": "aa1b4cd2d1ce0660d5af8f331ca9607003b74e89e7dd04b6d32b0cf0d90b3f40",
+      "training_commit": "70abec44561c5e141edf870512ec4237cf9fe4ad",
+      "training_config_sha256": "1938752e0c82490f030fcef7996183148544b7c07107f47287587b718bbc65aa"
+    },
+    "vr13_48h_s1": {
+      "experiment": 13,
+      "source_experiment": 8,
+      "source_run": "vr8-rich48-20261101-234215",
+      "algorithm_id": "rich_ae_vr_deep_pdcfr_plus_48h",
+      "seed": 1,
+      "hours": 48,
+      "active_seconds": 172920.43172637402,
+      "episodes": 26460000,
+      "nodes": 277528397,
+      "iterations": 1323,
+      "uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr8-rich48-20261101-234215/workers/task_001_rich_ae_vr_deep_pdcfr_plus_48h_seed_1/checkpoints/rich_ae_vr_deep_pdcfr_plus_48h_seed_1_time_48h.pt",
+      "sha256": "afe651deae73c90b239a13ef32d32bfe53a41e10916caf0499ccac6b342701df",
+      "size_bytes": 102233,
+      "manifest_uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr8-rich48-20261101-234215/workers/task_001_rich_ae_vr_deep_pdcfr_plus_48h_seed_1/run_manifest.json",
+      "manifest_sha256": "aa1b4cd2d1ce0660d5af8f331ca9607003b74e89e7dd04b6d32b0cf0d90b3f40",
+      "training_commit": "70abec44561c5e141edf870512ec4237cf9fe4ad",
+      "training_config_sha256": "1938752e0c82490f030fcef7996183148544b7c07107f47287587b718bbc65aa"
+    },
+    "vr13_24h_s2": {
+      "experiment": 13,
+      "source_experiment": 8,
+      "source_run": "vr8-rich48-20261101-234215",
+      "algorithm_id": "rich_ae_vr_deep_pdcfr_plus_48h",
+      "seed": 2,
+      "hours": 24,
+      "active_seconds": 86428.81957572402,
+      "episodes": 14520000,
+      "nodes": 151445104,
+      "iterations": 726,
+      "uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr8-rich48-20261101-234215/workers/task_002_rich_ae_vr_deep_pdcfr_plus_48h_seed_2/checkpoints/rich_ae_vr_deep_pdcfr_plus_48h_seed_2_time_24h.pt",
+      "sha256": "796b720383f6c9d3a430d09db9fbb6971a67c37b9fdcc7b27fecf41bc79d81cc",
+      "size_bytes": 102233,
+      "manifest_uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr8-rich48-20261101-234215/workers/task_002_rich_ae_vr_deep_pdcfr_plus_48h_seed_2/run_manifest.json",
+      "manifest_sha256": "fde823faa132e90d3ef2f5170134c1921ead132648680985019805be21ebf946",
+      "training_commit": "70abec44561c5e141edf870512ec4237cf9fe4ad",
+      "training_config_sha256": "1938752e0c82490f030fcef7996183148544b7c07107f47287587b718bbc65aa"
+    },
+    "vr13_48h_s2": {
+      "experiment": 13,
+      "source_experiment": 8,
+      "source_run": "vr8-rich48-20261101-234215",
+      "algorithm_id": "rich_ae_vr_deep_pdcfr_plus_48h",
+      "seed": 2,
+      "hours": 48,
+      "active_seconds": 172893.93476233399,
+      "episodes": 29120000,
+      "nodes": 303534623,
+      "iterations": 1456,
+      "uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr8-rich48-20261101-234215/workers/task_002_rich_ae_vr_deep_pdcfr_plus_48h_seed_2/checkpoints/rich_ae_vr_deep_pdcfr_plus_48h_seed_2_time_48h.pt",
+      "sha256": "43864abe643a1022f6a0e758f230d9a082eb7f6d056c933fdbb09b2e8bd32793",
+      "size_bytes": 102233,
+      "manifest_uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr8-rich48-20261101-234215/workers/task_002_rich_ae_vr_deep_pdcfr_plus_48h_seed_2/run_manifest.json",
+      "manifest_sha256": "fde823faa132e90d3ef2f5170134c1921ead132648680985019805be21ebf946",
+      "training_commit": "70abec44561c5e141edf870512ec4237cf9fe4ad",
+      "training_config_sha256": "1938752e0c82490f030fcef7996183148544b7c07107f47287587b718bbc65aa"
+    },
+    "vr13_72h_s0": {
+      "experiment": 13,
+      "source_experiment": 13,
+      "source_run": "vr13-rich72-20261220-164750",
+      "algorithm_id": "rich_ae_vr_deep_pdcfr_plus_72h",
+      "seed": 0,
+      "hours": 72,
+      "active_seconds": 259290.44170090897,
+      "episodes": 34920000,
+      "nodes": 365033022,
+      "iterations": 1746,
+      "uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr13-rich72-20261220-164750/workers/task_000_rich_ae_vr_deep_pdcfr_plus_72h_seed_0/checkpoints/rich_ae_vr_deep_pdcfr_plus_72h_seed_0_time_72h.pt",
+      "sha256": "697c20e258b96c794f01bdc4359c8c4829203158476d58d8ae1ae50a71a31063",
+      "size_bytes": 102233,
+      "manifest_uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr13-rich72-20261220-164750/workers/task_000_rich_ae_vr_deep_pdcfr_plus_72h_seed_0/run_manifest.json",
+      "manifest_sha256": "3a639eff215e226136f5a510a812cc73dbd83a0fd68a5cccf91feaa92925f79e",
+      "training_commit": "70abec44561c5e141edf870512ec4237cf9fe4ad",
+      "training_config_sha256": "1938752e0c82490f030fcef7996183148544b7c07107f47287587b718bbc65aa",
+      "driver_commit": "a54765346c77345d01a3f411276bced4c658bec0"
+    },
+    "vr13_72h_s1": {
+      "experiment": 13,
+      "source_experiment": 13,
+      "source_run": "vr13-rich72-20261220-164750",
+      "algorithm_id": "rich_ae_vr_deep_pdcfr_plus_72h",
+      "seed": 1,
+      "hours": 72,
+      "active_seconds": 259321.245146135,
+      "episodes": 34340000,
+      "nodes": 360185714,
+      "iterations": 1717,
+      "uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr13-rich72-20261220-164750/workers/task_001_rich_ae_vr_deep_pdcfr_plus_72h_seed_1/checkpoints/rich_ae_vr_deep_pdcfr_plus_72h_seed_1_time_72h.pt",
+      "sha256": "effc0f9c6b0434bff41f241f371d0a37df4ef16c02932fc13c57628b5b8400ef",
+      "size_bytes": 102233,
+      "manifest_uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr13-rich72-20261220-164750/workers/task_001_rich_ae_vr_deep_pdcfr_plus_72h_seed_1/run_manifest.json",
+      "manifest_sha256": "aa93191366752fbf0d4d27709b908fe364bb6199a3fa6dab8c00eb6a0dbeedb8",
+      "training_commit": "70abec44561c5e141edf870512ec4237cf9fe4ad",
+      "training_config_sha256": "1938752e0c82490f030fcef7996183148544b7c07107f47287587b718bbc65aa",
+      "driver_commit": "a54765346c77345d01a3f411276bced4c658bec0"
+    },
+    "vr13_72h_s2": {
+      "experiment": 13,
+      "source_experiment": 13,
+      "source_run": "vr13-rich72-20261220-164750",
+      "algorithm_id": "rich_ae_vr_deep_pdcfr_plus_72h",
+      "seed": 2,
+      "hours": 72,
+      "active_seconds": 259330.538992328,
+      "episodes": 38000000,
+      "nodes": 395942063,
+      "iterations": 1900,
+      "uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr13-rich72-20261220-164750/workers/task_002_rich_ae_vr_deep_pdcfr_plus_72h_seed_2/checkpoints/rich_ae_vr_deep_pdcfr_plus_72h_seed_2_time_72h.pt",
+      "sha256": "849fa300d95b35426457d4739ef52083cde898f3b308a660faea65ba0f5e1c94",
+      "size_bytes": 102233,
+      "manifest_uri": "gs://praxis-citron-391817-fhp-vr-deep-results/vr13-rich72-20261220-164750/workers/task_002_rich_ae_vr_deep_pdcfr_plus_72h_seed_2/run_manifest.json",
+      "manifest_sha256": "f27c2c933473127e484686f77447b220106c94043912760b40ee9c623606f0ab",
+      "training_commit": "70abec44561c5e141edf870512ec4237cf9fe4ad",
+      "training_config_sha256": "1938752e0c82490f030fcef7996183148544b7c07107f47287587b718bbc65aa",
+      "driver_commit": "a54765346c77345d01a3f411276bced4c658bec0"
+    }
+  },
+  "matches": [
+    {
+      "match_id": "rule__vr11_24h_s0__candid_statistician",
+      "kind": "rule",
+      "policy_a": "vr11_24h_s0",
+      "opponent": "candid_statistician",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s0_candid_statistician"
+    },
+    {
+      "match_id": "rule__vr11_24h_s0__loose_aggressive",
+      "kind": "rule",
+      "policy_a": "vr11_24h_s0",
+      "opponent": "loose_aggressive",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s0_loose_aggressive"
+    },
+    {
+      "match_id": "rule__vr11_24h_s0__loose_passive",
+      "kind": "rule",
+      "policy_a": "vr11_24h_s0",
+      "opponent": "loose_passive",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s0_loose_passive"
+    },
+    {
+      "match_id": "rule__vr11_24h_s0__tight_passive",
+      "kind": "rule",
+      "policy_a": "vr11_24h_s0",
+      "opponent": "tight_passive",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s0_tight_passive"
+    },
+    {
+      "match_id": "rule__vr11_24h_s0__tight_aggressive",
+      "kind": "rule",
+      "policy_a": "vr11_24h_s0",
+      "opponent": "tight_aggressive",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s0_tight_aggressive"
+    },
+    {
+      "match_id": "rule__vr11_24h_s1__candid_statistician",
+      "kind": "rule",
+      "policy_a": "vr11_24h_s1",
+      "opponent": "candid_statistician",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s1_candid_statistician"
+    },
+    {
+      "match_id": "rule__vr11_24h_s1__loose_aggressive",
+      "kind": "rule",
+      "policy_a": "vr11_24h_s1",
+      "opponent": "loose_aggressive",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s1_loose_aggressive"
+    },
+    {
+      "match_id": "rule__vr11_24h_s1__loose_passive",
+      "kind": "rule",
+      "policy_a": "vr11_24h_s1",
+      "opponent": "loose_passive",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s1_loose_passive"
+    },
+    {
+      "match_id": "rule__vr11_24h_s1__tight_passive",
+      "kind": "rule",
+      "policy_a": "vr11_24h_s1",
+      "opponent": "tight_passive",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s1_tight_passive"
+    },
+    {
+      "match_id": "rule__vr11_24h_s1__tight_aggressive",
+      "kind": "rule",
+      "policy_a": "vr11_24h_s1",
+      "opponent": "tight_aggressive",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s1_tight_aggressive"
+    },
+    {
+      "match_id": "rule__vr11_24h_s2__candid_statistician",
+      "kind": "rule",
+      "policy_a": "vr11_24h_s2",
+      "opponent": "candid_statistician",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s2_candid_statistician"
+    },
+    {
+      "match_id": "rule__vr11_24h_s2__loose_aggressive",
+      "kind": "rule",
+      "policy_a": "vr11_24h_s2",
+      "opponent": "loose_aggressive",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s2_loose_aggressive"
+    },
+    {
+      "match_id": "rule__vr11_24h_s2__loose_passive",
+      "kind": "rule",
+      "policy_a": "vr11_24h_s2",
+      "opponent": "loose_passive",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s2_loose_passive"
+    },
+    {
+      "match_id": "rule__vr11_24h_s2__tight_passive",
+      "kind": "rule",
+      "policy_a": "vr11_24h_s2",
+      "opponent": "tight_passive",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s2_tight_passive"
+    },
+    {
+      "match_id": "rule__vr11_24h_s2__tight_aggressive",
+      "kind": "rule",
+      "policy_a": "vr11_24h_s2",
+      "opponent": "tight_aggressive",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s2_tight_aggressive"
+    },
+    {
+      "match_id": "rule__vr11_48h_s0__candid_statistician",
+      "kind": "rule",
+      "policy_a": "vr11_48h_s0",
+      "opponent": "candid_statistician",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s0_candid_statistician"
+    },
+    {
+      "match_id": "rule__vr11_48h_s0__loose_aggressive",
+      "kind": "rule",
+      "policy_a": "vr11_48h_s0",
+      "opponent": "loose_aggressive",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s0_loose_aggressive"
+    },
+    {
+      "match_id": "rule__vr11_48h_s0__loose_passive",
+      "kind": "rule",
+      "policy_a": "vr11_48h_s0",
+      "opponent": "loose_passive",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s0_loose_passive"
+    },
+    {
+      "match_id": "rule__vr11_48h_s0__tight_passive",
+      "kind": "rule",
+      "policy_a": "vr11_48h_s0",
+      "opponent": "tight_passive",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s0_tight_passive"
+    },
+    {
+      "match_id": "rule__vr11_48h_s0__tight_aggressive",
+      "kind": "rule",
+      "policy_a": "vr11_48h_s0",
+      "opponent": "tight_aggressive",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s0_tight_aggressive"
+    },
+    {
+      "match_id": "rule__vr11_48h_s1__candid_statistician",
+      "kind": "rule",
+      "policy_a": "vr11_48h_s1",
+      "opponent": "candid_statistician",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s1_candid_statistician"
+    },
+    {
+      "match_id": "rule__vr11_48h_s1__loose_aggressive",
+      "kind": "rule",
+      "policy_a": "vr11_48h_s1",
+      "opponent": "loose_aggressive",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s1_loose_aggressive"
+    },
+    {
+      "match_id": "rule__vr11_48h_s1__loose_passive",
+      "kind": "rule",
+      "policy_a": "vr11_48h_s1",
+      "opponent": "loose_passive",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s1_loose_passive"
+    },
+    {
+      "match_id": "rule__vr11_48h_s1__tight_passive",
+      "kind": "rule",
+      "policy_a": "vr11_48h_s1",
+      "opponent": "tight_passive",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s1_tight_passive"
+    },
+    {
+      "match_id": "rule__vr11_48h_s1__tight_aggressive",
+      "kind": "rule",
+      "policy_a": "vr11_48h_s1",
+      "opponent": "tight_aggressive",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s1_tight_aggressive"
+    },
+    {
+      "match_id": "rule__vr11_48h_s2__candid_statistician",
+      "kind": "rule",
+      "policy_a": "vr11_48h_s2",
+      "opponent": "candid_statistician",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s2_candid_statistician"
+    },
+    {
+      "match_id": "rule__vr11_48h_s2__loose_aggressive",
+      "kind": "rule",
+      "policy_a": "vr11_48h_s2",
+      "opponent": "loose_aggressive",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s2_loose_aggressive"
+    },
+    {
+      "match_id": "rule__vr11_48h_s2__loose_passive",
+      "kind": "rule",
+      "policy_a": "vr11_48h_s2",
+      "opponent": "loose_passive",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s2_loose_passive"
+    },
+    {
+      "match_id": "rule__vr11_48h_s2__tight_passive",
+      "kind": "rule",
+      "policy_a": "vr11_48h_s2",
+      "opponent": "tight_passive",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s2_tight_passive"
+    },
+    {
+      "match_id": "rule__vr11_48h_s2__tight_aggressive",
+      "kind": "rule",
+      "policy_a": "vr11_48h_s2",
+      "opponent": "tight_aggressive",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s2_tight_aggressive"
+    },
+    {
+      "match_id": "rule__vr11_72h_s0__candid_statistician",
+      "kind": "rule",
+      "policy_a": "vr11_72h_s0",
+      "opponent": "candid_statistician",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s0_candid_statistician"
+    },
+    {
+      "match_id": "rule__vr11_72h_s0__loose_aggressive",
+      "kind": "rule",
+      "policy_a": "vr11_72h_s0",
+      "opponent": "loose_aggressive",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s0_loose_aggressive"
+    },
+    {
+      "match_id": "rule__vr11_72h_s0__loose_passive",
+      "kind": "rule",
+      "policy_a": "vr11_72h_s0",
+      "opponent": "loose_passive",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s0_loose_passive"
+    },
+    {
+      "match_id": "rule__vr11_72h_s0__tight_passive",
+      "kind": "rule",
+      "policy_a": "vr11_72h_s0",
+      "opponent": "tight_passive",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s0_tight_passive"
+    },
+    {
+      "match_id": "rule__vr11_72h_s0__tight_aggressive",
+      "kind": "rule",
+      "policy_a": "vr11_72h_s0",
+      "opponent": "tight_aggressive",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s0_tight_aggressive"
+    },
+    {
+      "match_id": "rule__vr11_72h_s1__candid_statistician",
+      "kind": "rule",
+      "policy_a": "vr11_72h_s1",
+      "opponent": "candid_statistician",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s1_candid_statistician"
+    },
+    {
+      "match_id": "rule__vr11_72h_s1__loose_aggressive",
+      "kind": "rule",
+      "policy_a": "vr11_72h_s1",
+      "opponent": "loose_aggressive",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s1_loose_aggressive"
+    },
+    {
+      "match_id": "rule__vr11_72h_s1__loose_passive",
+      "kind": "rule",
+      "policy_a": "vr11_72h_s1",
+      "opponent": "loose_passive",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s1_loose_passive"
+    },
+    {
+      "match_id": "rule__vr11_72h_s1__tight_passive",
+      "kind": "rule",
+      "policy_a": "vr11_72h_s1",
+      "opponent": "tight_passive",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s1_tight_passive"
+    },
+    {
+      "match_id": "rule__vr11_72h_s1__tight_aggressive",
+      "kind": "rule",
+      "policy_a": "vr11_72h_s1",
+      "opponent": "tight_aggressive",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s1_tight_aggressive"
+    },
+    {
+      "match_id": "rule__vr11_72h_s2__candid_statistician",
+      "kind": "rule",
+      "policy_a": "vr11_72h_s2",
+      "opponent": "candid_statistician",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s2_candid_statistician"
+    },
+    {
+      "match_id": "rule__vr11_72h_s2__loose_aggressive",
+      "kind": "rule",
+      "policy_a": "vr11_72h_s2",
+      "opponent": "loose_aggressive",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s2_loose_aggressive"
+    },
+    {
+      "match_id": "rule__vr11_72h_s2__loose_passive",
+      "kind": "rule",
+      "policy_a": "vr11_72h_s2",
+      "opponent": "loose_passive",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s2_loose_passive"
+    },
+    {
+      "match_id": "rule__vr11_72h_s2__tight_passive",
+      "kind": "rule",
+      "policy_a": "vr11_72h_s2",
+      "opponent": "tight_passive",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s2_tight_passive"
+    },
+    {
+      "match_id": "rule__vr11_72h_s2__tight_aggressive",
+      "kind": "rule",
+      "policy_a": "vr11_72h_s2",
+      "opponent": "tight_aggressive",
+      "duplicate_pairs": 10000,
+      "shards": 2,
+      "stream_key": "rule_s2_tight_aggressive"
+    },
+    {
+      "match_id": "temporal__vr11_24h_s0__vr11_12h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_24h_s0",
+      "opponent": "vr11_12h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_24h_s0__vr11_12h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_24h_s0__vr11_12h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_24h_s0",
+      "opponent": "vr11_12h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_24h_s0__vr11_12h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_24h_s0__vr11_12h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_24h_s0",
+      "opponent": "vr11_12h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_24h_s0__vr11_12h_s2"
+    },
+    {
+      "match_id": "temporal__vr11_24h_s1__vr11_12h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_24h_s1",
+      "opponent": "vr11_12h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_24h_s1__vr11_12h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_24h_s1__vr11_12h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_24h_s1",
+      "opponent": "vr11_12h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_24h_s1__vr11_12h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_24h_s1__vr11_12h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_24h_s1",
+      "opponent": "vr11_12h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_24h_s1__vr11_12h_s2"
+    },
+    {
+      "match_id": "temporal__vr11_24h_s2__vr11_12h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_24h_s2",
+      "opponent": "vr11_12h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_24h_s2__vr11_12h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_24h_s2__vr11_12h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_24h_s2",
+      "opponent": "vr11_12h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_24h_s2__vr11_12h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_24h_s2__vr11_12h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_24h_s2",
+      "opponent": "vr11_12h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_24h_s2__vr11_12h_s2"
+    },
+    {
+      "match_id": "temporal__vr11_36h_s0__vr11_12h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_36h_s0",
+      "opponent": "vr11_12h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_36h_s0__vr11_12h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_36h_s0__vr11_12h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_36h_s0",
+      "opponent": "vr11_12h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_36h_s0__vr11_12h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_36h_s0__vr11_12h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_36h_s0",
+      "opponent": "vr11_12h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_36h_s0__vr11_12h_s2"
+    },
+    {
+      "match_id": "temporal__vr11_36h_s1__vr11_12h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_36h_s1",
+      "opponent": "vr11_12h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_36h_s1__vr11_12h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_36h_s1__vr11_12h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_36h_s1",
+      "opponent": "vr11_12h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_36h_s1__vr11_12h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_36h_s1__vr11_12h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_36h_s1",
+      "opponent": "vr11_12h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_36h_s1__vr11_12h_s2"
+    },
+    {
+      "match_id": "temporal__vr11_36h_s2__vr11_12h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_36h_s2",
+      "opponent": "vr11_12h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_36h_s2__vr11_12h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_36h_s2__vr11_12h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_36h_s2",
+      "opponent": "vr11_12h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_36h_s2__vr11_12h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_36h_s2__vr11_12h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_36h_s2",
+      "opponent": "vr11_12h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_36h_s2__vr11_12h_s2"
+    },
+    {
+      "match_id": "temporal__vr11_48h_s0__vr11_12h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_48h_s0",
+      "opponent": "vr11_12h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_48h_s0__vr11_12h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_48h_s0__vr11_12h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_48h_s0",
+      "opponent": "vr11_12h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_48h_s0__vr11_12h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_48h_s0__vr11_12h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_48h_s0",
+      "opponent": "vr11_12h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_48h_s0__vr11_12h_s2"
+    },
+    {
+      "match_id": "temporal__vr11_48h_s1__vr11_12h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_48h_s1",
+      "opponent": "vr11_12h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_48h_s1__vr11_12h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_48h_s1__vr11_12h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_48h_s1",
+      "opponent": "vr11_12h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_48h_s1__vr11_12h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_48h_s1__vr11_12h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_48h_s1",
+      "opponent": "vr11_12h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_48h_s1__vr11_12h_s2"
+    },
+    {
+      "match_id": "temporal__vr11_48h_s2__vr11_12h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_48h_s2",
+      "opponent": "vr11_12h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_48h_s2__vr11_12h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_48h_s2__vr11_12h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_48h_s2",
+      "opponent": "vr11_12h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_48h_s2__vr11_12h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_48h_s2__vr11_12h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_48h_s2",
+      "opponent": "vr11_12h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_48h_s2__vr11_12h_s2"
+    },
+    {
+      "match_id": "temporal__vr11_60h_s0__vr11_12h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_60h_s0",
+      "opponent": "vr11_12h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_60h_s0__vr11_12h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_60h_s0__vr11_12h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_60h_s0",
+      "opponent": "vr11_12h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_60h_s0__vr11_12h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_60h_s0__vr11_12h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_60h_s0",
+      "opponent": "vr11_12h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_60h_s0__vr11_12h_s2"
+    },
+    {
+      "match_id": "temporal__vr11_60h_s1__vr11_12h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_60h_s1",
+      "opponent": "vr11_12h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_60h_s1__vr11_12h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_60h_s1__vr11_12h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_60h_s1",
+      "opponent": "vr11_12h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_60h_s1__vr11_12h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_60h_s1__vr11_12h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_60h_s1",
+      "opponent": "vr11_12h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_60h_s1__vr11_12h_s2"
+    },
+    {
+      "match_id": "temporal__vr11_60h_s2__vr11_12h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_60h_s2",
+      "opponent": "vr11_12h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_60h_s2__vr11_12h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_60h_s2__vr11_12h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_60h_s2",
+      "opponent": "vr11_12h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_60h_s2__vr11_12h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_60h_s2__vr11_12h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_60h_s2",
+      "opponent": "vr11_12h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_60h_s2__vr11_12h_s2"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s0__vr11_12h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s0",
+      "opponent": "vr11_12h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s0__vr11_12h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s0__vr11_12h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s0",
+      "opponent": "vr11_12h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s0__vr11_12h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s0__vr11_12h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s0",
+      "opponent": "vr11_12h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s0__vr11_12h_s2"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s1__vr11_12h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s1",
+      "opponent": "vr11_12h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s1__vr11_12h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s1__vr11_12h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s1",
+      "opponent": "vr11_12h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s1__vr11_12h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s1__vr11_12h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s1",
+      "opponent": "vr11_12h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s1__vr11_12h_s2"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s2__vr11_12h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s2",
+      "opponent": "vr11_12h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s2__vr11_12h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s2__vr11_12h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s2",
+      "opponent": "vr11_12h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s2__vr11_12h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s2__vr11_12h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s2",
+      "opponent": "vr11_12h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s2__vr11_12h_s2"
+    },
+    {
+      "match_id": "temporal__vr11_36h_s0__vr11_24h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_36h_s0",
+      "opponent": "vr11_24h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_36h_s0__vr11_24h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_36h_s0__vr11_24h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_36h_s0",
+      "opponent": "vr11_24h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_36h_s0__vr11_24h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_36h_s0__vr11_24h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_36h_s0",
+      "opponent": "vr11_24h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_36h_s0__vr11_24h_s2"
+    },
+    {
+      "match_id": "temporal__vr11_36h_s1__vr11_24h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_36h_s1",
+      "opponent": "vr11_24h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_36h_s1__vr11_24h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_36h_s1__vr11_24h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_36h_s1",
+      "opponent": "vr11_24h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_36h_s1__vr11_24h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_36h_s1__vr11_24h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_36h_s1",
+      "opponent": "vr11_24h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_36h_s1__vr11_24h_s2"
+    },
+    {
+      "match_id": "temporal__vr11_36h_s2__vr11_24h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_36h_s2",
+      "opponent": "vr11_24h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_36h_s2__vr11_24h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_36h_s2__vr11_24h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_36h_s2",
+      "opponent": "vr11_24h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_36h_s2__vr11_24h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_36h_s2__vr11_24h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_36h_s2",
+      "opponent": "vr11_24h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_36h_s2__vr11_24h_s2"
+    },
+    {
+      "match_id": "temporal__vr11_48h_s0__vr11_24h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_48h_s0",
+      "opponent": "vr11_24h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_48h_s0__vr11_24h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_48h_s0__vr11_24h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_48h_s0",
+      "opponent": "vr11_24h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_48h_s0__vr11_24h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_48h_s0__vr11_24h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_48h_s0",
+      "opponent": "vr11_24h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_48h_s0__vr11_24h_s2"
+    },
+    {
+      "match_id": "temporal__vr11_48h_s1__vr11_24h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_48h_s1",
+      "opponent": "vr11_24h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_48h_s1__vr11_24h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_48h_s1__vr11_24h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_48h_s1",
+      "opponent": "vr11_24h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_48h_s1__vr11_24h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_48h_s1__vr11_24h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_48h_s1",
+      "opponent": "vr11_24h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_48h_s1__vr11_24h_s2"
+    },
+    {
+      "match_id": "temporal__vr11_48h_s2__vr11_24h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_48h_s2",
+      "opponent": "vr11_24h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_48h_s2__vr11_24h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_48h_s2__vr11_24h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_48h_s2",
+      "opponent": "vr11_24h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_48h_s2__vr11_24h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_48h_s2__vr11_24h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_48h_s2",
+      "opponent": "vr11_24h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_48h_s2__vr11_24h_s2"
+    },
+    {
+      "match_id": "temporal__vr11_60h_s0__vr11_24h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_60h_s0",
+      "opponent": "vr11_24h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_60h_s0__vr11_24h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_60h_s0__vr11_24h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_60h_s0",
+      "opponent": "vr11_24h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_60h_s0__vr11_24h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_60h_s0__vr11_24h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_60h_s0",
+      "opponent": "vr11_24h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_60h_s0__vr11_24h_s2"
+    },
+    {
+      "match_id": "temporal__vr11_60h_s1__vr11_24h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_60h_s1",
+      "opponent": "vr11_24h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_60h_s1__vr11_24h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_60h_s1__vr11_24h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_60h_s1",
+      "opponent": "vr11_24h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_60h_s1__vr11_24h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_60h_s1__vr11_24h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_60h_s1",
+      "opponent": "vr11_24h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_60h_s1__vr11_24h_s2"
+    },
+    {
+      "match_id": "temporal__vr11_60h_s2__vr11_24h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_60h_s2",
+      "opponent": "vr11_24h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_60h_s2__vr11_24h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_60h_s2__vr11_24h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_60h_s2",
+      "opponent": "vr11_24h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_60h_s2__vr11_24h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_60h_s2__vr11_24h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_60h_s2",
+      "opponent": "vr11_24h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_60h_s2__vr11_24h_s2"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s0__vr11_24h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s0",
+      "opponent": "vr11_24h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s0__vr11_24h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s0__vr11_24h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s0",
+      "opponent": "vr11_24h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s0__vr11_24h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s0__vr11_24h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s0",
+      "opponent": "vr11_24h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s0__vr11_24h_s2"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s1__vr11_24h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s1",
+      "opponent": "vr11_24h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s1__vr11_24h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s1__vr11_24h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s1",
+      "opponent": "vr11_24h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s1__vr11_24h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s1__vr11_24h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s1",
+      "opponent": "vr11_24h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s1__vr11_24h_s2"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s2__vr11_24h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s2",
+      "opponent": "vr11_24h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s2__vr11_24h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s2__vr11_24h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s2",
+      "opponent": "vr11_24h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s2__vr11_24h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s2__vr11_24h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s2",
+      "opponent": "vr11_24h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s2__vr11_24h_s2"
+    },
+    {
+      "match_id": "temporal__vr11_48h_s0__vr11_36h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_48h_s0",
+      "opponent": "vr11_36h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_48h_s0__vr11_36h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_48h_s0__vr11_36h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_48h_s0",
+      "opponent": "vr11_36h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_48h_s0__vr11_36h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_48h_s0__vr11_36h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_48h_s0",
+      "opponent": "vr11_36h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_48h_s0__vr11_36h_s2"
+    },
+    {
+      "match_id": "temporal__vr11_48h_s1__vr11_36h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_48h_s1",
+      "opponent": "vr11_36h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_48h_s1__vr11_36h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_48h_s1__vr11_36h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_48h_s1",
+      "opponent": "vr11_36h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_48h_s1__vr11_36h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_48h_s1__vr11_36h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_48h_s1",
+      "opponent": "vr11_36h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_48h_s1__vr11_36h_s2"
+    },
+    {
+      "match_id": "temporal__vr11_48h_s2__vr11_36h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_48h_s2",
+      "opponent": "vr11_36h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_48h_s2__vr11_36h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_48h_s2__vr11_36h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_48h_s2",
+      "opponent": "vr11_36h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_48h_s2__vr11_36h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_48h_s2__vr11_36h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_48h_s2",
+      "opponent": "vr11_36h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_48h_s2__vr11_36h_s2"
+    },
+    {
+      "match_id": "temporal__vr11_60h_s0__vr11_36h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_60h_s0",
+      "opponent": "vr11_36h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_60h_s0__vr11_36h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_60h_s0__vr11_36h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_60h_s0",
+      "opponent": "vr11_36h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_60h_s0__vr11_36h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_60h_s0__vr11_36h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_60h_s0",
+      "opponent": "vr11_36h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_60h_s0__vr11_36h_s2"
+    },
+    {
+      "match_id": "temporal__vr11_60h_s1__vr11_36h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_60h_s1",
+      "opponent": "vr11_36h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_60h_s1__vr11_36h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_60h_s1__vr11_36h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_60h_s1",
+      "opponent": "vr11_36h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_60h_s1__vr11_36h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_60h_s1__vr11_36h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_60h_s1",
+      "opponent": "vr11_36h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_60h_s1__vr11_36h_s2"
+    },
+    {
+      "match_id": "temporal__vr11_60h_s2__vr11_36h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_60h_s2",
+      "opponent": "vr11_36h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_60h_s2__vr11_36h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_60h_s2__vr11_36h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_60h_s2",
+      "opponent": "vr11_36h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_60h_s2__vr11_36h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_60h_s2__vr11_36h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_60h_s2",
+      "opponent": "vr11_36h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_60h_s2__vr11_36h_s2"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s0__vr11_36h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s0",
+      "opponent": "vr11_36h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s0__vr11_36h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s0__vr11_36h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s0",
+      "opponent": "vr11_36h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s0__vr11_36h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s0__vr11_36h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s0",
+      "opponent": "vr11_36h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s0__vr11_36h_s2"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s1__vr11_36h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s1",
+      "opponent": "vr11_36h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s1__vr11_36h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s1__vr11_36h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s1",
+      "opponent": "vr11_36h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s1__vr11_36h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s1__vr11_36h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s1",
+      "opponent": "vr11_36h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s1__vr11_36h_s2"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s2__vr11_36h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s2",
+      "opponent": "vr11_36h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s2__vr11_36h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s2__vr11_36h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s2",
+      "opponent": "vr11_36h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s2__vr11_36h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s2__vr11_36h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s2",
+      "opponent": "vr11_36h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s2__vr11_36h_s2"
+    },
+    {
+      "match_id": "temporal__vr11_60h_s0__vr11_48h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_60h_s0",
+      "opponent": "vr11_48h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_60h_s0__vr11_48h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_60h_s0__vr11_48h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_60h_s0",
+      "opponent": "vr11_48h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_60h_s0__vr11_48h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_60h_s0__vr11_48h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_60h_s0",
+      "opponent": "vr11_48h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_60h_s0__vr11_48h_s2"
+    },
+    {
+      "match_id": "temporal__vr11_60h_s1__vr11_48h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_60h_s1",
+      "opponent": "vr11_48h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_60h_s1__vr11_48h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_60h_s1__vr11_48h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_60h_s1",
+      "opponent": "vr11_48h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_60h_s1__vr11_48h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_60h_s1__vr11_48h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_60h_s1",
+      "opponent": "vr11_48h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_60h_s1__vr11_48h_s2"
+    },
+    {
+      "match_id": "temporal__vr11_60h_s2__vr11_48h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_60h_s2",
+      "opponent": "vr11_48h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_60h_s2__vr11_48h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_60h_s2__vr11_48h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_60h_s2",
+      "opponent": "vr11_48h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_60h_s2__vr11_48h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_60h_s2__vr11_48h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_60h_s2",
+      "opponent": "vr11_48h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_60h_s2__vr11_48h_s2"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s0__vr11_48h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s0",
+      "opponent": "vr11_48h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s0__vr11_48h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s0__vr11_48h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s0",
+      "opponent": "vr11_48h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s0__vr11_48h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s0__vr11_48h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s0",
+      "opponent": "vr11_48h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s0__vr11_48h_s2"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s1__vr11_48h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s1",
+      "opponent": "vr11_48h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s1__vr11_48h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s1__vr11_48h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s1",
+      "opponent": "vr11_48h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s1__vr11_48h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s1__vr11_48h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s1",
+      "opponent": "vr11_48h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s1__vr11_48h_s2"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s2__vr11_48h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s2",
+      "opponent": "vr11_48h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s2__vr11_48h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s2__vr11_48h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s2",
+      "opponent": "vr11_48h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s2__vr11_48h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s2__vr11_48h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s2",
+      "opponent": "vr11_48h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s2__vr11_48h_s2"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s0__vr11_60h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s0",
+      "opponent": "vr11_60h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s0__vr11_60h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s0__vr11_60h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s0",
+      "opponent": "vr11_60h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s0__vr11_60h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s0__vr11_60h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s0",
+      "opponent": "vr11_60h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s0__vr11_60h_s2"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s1__vr11_60h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s1",
+      "opponent": "vr11_60h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s1__vr11_60h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s1__vr11_60h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s1",
+      "opponent": "vr11_60h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s1__vr11_60h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s1__vr11_60h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s1",
+      "opponent": "vr11_60h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s1__vr11_60h_s2"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s2__vr11_60h_s0",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s2",
+      "opponent": "vr11_60h_s0",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s2__vr11_60h_s0"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s2__vr11_60h_s1",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s2",
+      "opponent": "vr11_60h_s1",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s2__vr11_60h_s1"
+    },
+    {
+      "match_id": "temporal__vr11_72h_s2__vr11_60h_s2",
+      "kind": "temporal",
+      "policy_a": "vr11_72h_s2",
+      "opponent": "vr11_60h_s2",
+      "duplicate_pairs": 50000,
+      "shards": 10,
+      "stream_key": "temporal__vr11_72h_s2__vr11_60h_s2"
+    },
+    {
+      "match_id": "algorithm__vr11_24h_s0__vr12_24h_s0",
+      "kind": "algorithm",
+      "policy_a": "vr11_24h_s0",
+      "opponent": "vr12_24h_s0",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_24h_s0__vr12_24h_s0"
+    },
+    {
+      "match_id": "algorithm__vr11_24h_s0__vr12_24h_s1",
+      "kind": "algorithm",
+      "policy_a": "vr11_24h_s0",
+      "opponent": "vr12_24h_s1",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_24h_s0__vr12_24h_s1"
+    },
+    {
+      "match_id": "algorithm__vr11_24h_s0__vr12_24h_s2",
+      "kind": "algorithm",
+      "policy_a": "vr11_24h_s0",
+      "opponent": "vr12_24h_s2",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_24h_s0__vr12_24h_s2"
+    },
+    {
+      "match_id": "algorithm__vr11_24h_s1__vr12_24h_s0",
+      "kind": "algorithm",
+      "policy_a": "vr11_24h_s1",
+      "opponent": "vr12_24h_s0",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_24h_s1__vr12_24h_s0"
+    },
+    {
+      "match_id": "algorithm__vr11_24h_s1__vr12_24h_s1",
+      "kind": "algorithm",
+      "policy_a": "vr11_24h_s1",
+      "opponent": "vr12_24h_s1",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_24h_s1__vr12_24h_s1"
+    },
+    {
+      "match_id": "algorithm__vr11_24h_s1__vr12_24h_s2",
+      "kind": "algorithm",
+      "policy_a": "vr11_24h_s1",
+      "opponent": "vr12_24h_s2",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_24h_s1__vr12_24h_s2"
+    },
+    {
+      "match_id": "algorithm__vr11_24h_s2__vr12_24h_s0",
+      "kind": "algorithm",
+      "policy_a": "vr11_24h_s2",
+      "opponent": "vr12_24h_s0",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_24h_s2__vr12_24h_s0"
+    },
+    {
+      "match_id": "algorithm__vr11_24h_s2__vr12_24h_s1",
+      "kind": "algorithm",
+      "policy_a": "vr11_24h_s2",
+      "opponent": "vr12_24h_s1",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_24h_s2__vr12_24h_s1"
+    },
+    {
+      "match_id": "algorithm__vr11_24h_s2__vr12_24h_s2",
+      "kind": "algorithm",
+      "policy_a": "vr11_24h_s2",
+      "opponent": "vr12_24h_s2",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_24h_s2__vr12_24h_s2"
+    },
+    {
+      "match_id": "algorithm__vr11_48h_s0__vr12_48h_s0",
+      "kind": "algorithm",
+      "policy_a": "vr11_48h_s0",
+      "opponent": "vr12_48h_s0",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_48h_s0__vr12_48h_s0"
+    },
+    {
+      "match_id": "algorithm__vr11_48h_s0__vr12_48h_s1",
+      "kind": "algorithm",
+      "policy_a": "vr11_48h_s0",
+      "opponent": "vr12_48h_s1",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_48h_s0__vr12_48h_s1"
+    },
+    {
+      "match_id": "algorithm__vr11_48h_s0__vr12_48h_s2",
+      "kind": "algorithm",
+      "policy_a": "vr11_48h_s0",
+      "opponent": "vr12_48h_s2",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_48h_s0__vr12_48h_s2"
+    },
+    {
+      "match_id": "algorithm__vr11_48h_s1__vr12_48h_s0",
+      "kind": "algorithm",
+      "policy_a": "vr11_48h_s1",
+      "opponent": "vr12_48h_s0",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_48h_s1__vr12_48h_s0"
+    },
+    {
+      "match_id": "algorithm__vr11_48h_s1__vr12_48h_s1",
+      "kind": "algorithm",
+      "policy_a": "vr11_48h_s1",
+      "opponent": "vr12_48h_s1",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_48h_s1__vr12_48h_s1"
+    },
+    {
+      "match_id": "algorithm__vr11_48h_s1__vr12_48h_s2",
+      "kind": "algorithm",
+      "policy_a": "vr11_48h_s1",
+      "opponent": "vr12_48h_s2",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_48h_s1__vr12_48h_s2"
+    },
+    {
+      "match_id": "algorithm__vr11_48h_s2__vr12_48h_s0",
+      "kind": "algorithm",
+      "policy_a": "vr11_48h_s2",
+      "opponent": "vr12_48h_s0",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_48h_s2__vr12_48h_s0"
+    },
+    {
+      "match_id": "algorithm__vr11_48h_s2__vr12_48h_s1",
+      "kind": "algorithm",
+      "policy_a": "vr11_48h_s2",
+      "opponent": "vr12_48h_s1",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_48h_s2__vr12_48h_s1"
+    },
+    {
+      "match_id": "algorithm__vr11_48h_s2__vr12_48h_s2",
+      "kind": "algorithm",
+      "policy_a": "vr11_48h_s2",
+      "opponent": "vr12_48h_s2",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_48h_s2__vr12_48h_s2"
+    },
+    {
+      "match_id": "algorithm__vr11_72h_s0__vr12_72h_s0",
+      "kind": "algorithm",
+      "policy_a": "vr11_72h_s0",
+      "opponent": "vr12_72h_s0",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_72h_s0__vr12_72h_s0"
+    },
+    {
+      "match_id": "algorithm__vr11_72h_s0__vr12_72h_s1",
+      "kind": "algorithm",
+      "policy_a": "vr11_72h_s0",
+      "opponent": "vr12_72h_s1",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_72h_s0__vr12_72h_s1"
+    },
+    {
+      "match_id": "algorithm__vr11_72h_s0__vr12_72h_s2",
+      "kind": "algorithm",
+      "policy_a": "vr11_72h_s0",
+      "opponent": "vr12_72h_s2",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_72h_s0__vr12_72h_s2"
+    },
+    {
+      "match_id": "algorithm__vr11_72h_s1__vr12_72h_s0",
+      "kind": "algorithm",
+      "policy_a": "vr11_72h_s1",
+      "opponent": "vr12_72h_s0",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_72h_s1__vr12_72h_s0"
+    },
+    {
+      "match_id": "algorithm__vr11_72h_s1__vr12_72h_s1",
+      "kind": "algorithm",
+      "policy_a": "vr11_72h_s1",
+      "opponent": "vr12_72h_s1",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_72h_s1__vr12_72h_s1"
+    },
+    {
+      "match_id": "algorithm__vr11_72h_s1__vr12_72h_s2",
+      "kind": "algorithm",
+      "policy_a": "vr11_72h_s1",
+      "opponent": "vr12_72h_s2",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_72h_s1__vr12_72h_s2"
+    },
+    {
+      "match_id": "algorithm__vr11_72h_s2__vr12_72h_s0",
+      "kind": "algorithm",
+      "policy_a": "vr11_72h_s2",
+      "opponent": "vr12_72h_s0",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_72h_s2__vr12_72h_s0"
+    },
+    {
+      "match_id": "algorithm__vr11_72h_s2__vr12_72h_s1",
+      "kind": "algorithm",
+      "policy_a": "vr11_72h_s2",
+      "opponent": "vr12_72h_s1",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_72h_s2__vr12_72h_s1"
+    },
+    {
+      "match_id": "algorithm__vr11_72h_s2__vr12_72h_s2",
+      "kind": "algorithm",
+      "policy_a": "vr11_72h_s2",
+      "opponent": "vr12_72h_s2",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_72h_s2__vr12_72h_s2"
+    },
+    {
+      "match_id": "algorithm__vr11_24h_s0__vr13_24h_s0",
+      "kind": "algorithm",
+      "policy_a": "vr11_24h_s0",
+      "opponent": "vr13_24h_s0",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_24h_s0__vr13_24h_s0"
+    },
+    {
+      "match_id": "algorithm__vr11_24h_s0__vr13_24h_s1",
+      "kind": "algorithm",
+      "policy_a": "vr11_24h_s0",
+      "opponent": "vr13_24h_s1",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_24h_s0__vr13_24h_s1"
+    },
+    {
+      "match_id": "algorithm__vr11_24h_s0__vr13_24h_s2",
+      "kind": "algorithm",
+      "policy_a": "vr11_24h_s0",
+      "opponent": "vr13_24h_s2",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_24h_s0__vr13_24h_s2"
+    },
+    {
+      "match_id": "algorithm__vr11_24h_s1__vr13_24h_s0",
+      "kind": "algorithm",
+      "policy_a": "vr11_24h_s1",
+      "opponent": "vr13_24h_s0",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_24h_s1__vr13_24h_s0"
+    },
+    {
+      "match_id": "algorithm__vr11_24h_s1__vr13_24h_s1",
+      "kind": "algorithm",
+      "policy_a": "vr11_24h_s1",
+      "opponent": "vr13_24h_s1",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_24h_s1__vr13_24h_s1"
+    },
+    {
+      "match_id": "algorithm__vr11_24h_s1__vr13_24h_s2",
+      "kind": "algorithm",
+      "policy_a": "vr11_24h_s1",
+      "opponent": "vr13_24h_s2",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_24h_s1__vr13_24h_s2"
+    },
+    {
+      "match_id": "algorithm__vr11_24h_s2__vr13_24h_s0",
+      "kind": "algorithm",
+      "policy_a": "vr11_24h_s2",
+      "opponent": "vr13_24h_s0",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_24h_s2__vr13_24h_s0"
+    },
+    {
+      "match_id": "algorithm__vr11_24h_s2__vr13_24h_s1",
+      "kind": "algorithm",
+      "policy_a": "vr11_24h_s2",
+      "opponent": "vr13_24h_s1",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_24h_s2__vr13_24h_s1"
+    },
+    {
+      "match_id": "algorithm__vr11_24h_s2__vr13_24h_s2",
+      "kind": "algorithm",
+      "policy_a": "vr11_24h_s2",
+      "opponent": "vr13_24h_s2",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_24h_s2__vr13_24h_s2"
+    },
+    {
+      "match_id": "algorithm__vr11_48h_s0__vr13_48h_s0",
+      "kind": "algorithm",
+      "policy_a": "vr11_48h_s0",
+      "opponent": "vr13_48h_s0",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_48h_s0__vr13_48h_s0"
+    },
+    {
+      "match_id": "algorithm__vr11_48h_s0__vr13_48h_s1",
+      "kind": "algorithm",
+      "policy_a": "vr11_48h_s0",
+      "opponent": "vr13_48h_s1",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_48h_s0__vr13_48h_s1"
+    },
+    {
+      "match_id": "algorithm__vr11_48h_s0__vr13_48h_s2",
+      "kind": "algorithm",
+      "policy_a": "vr11_48h_s0",
+      "opponent": "vr13_48h_s2",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_48h_s0__vr13_48h_s2"
+    },
+    {
+      "match_id": "algorithm__vr11_48h_s1__vr13_48h_s0",
+      "kind": "algorithm",
+      "policy_a": "vr11_48h_s1",
+      "opponent": "vr13_48h_s0",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_48h_s1__vr13_48h_s0"
+    },
+    {
+      "match_id": "algorithm__vr11_48h_s1__vr13_48h_s1",
+      "kind": "algorithm",
+      "policy_a": "vr11_48h_s1",
+      "opponent": "vr13_48h_s1",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_48h_s1__vr13_48h_s1"
+    },
+    {
+      "match_id": "algorithm__vr11_48h_s1__vr13_48h_s2",
+      "kind": "algorithm",
+      "policy_a": "vr11_48h_s1",
+      "opponent": "vr13_48h_s2",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_48h_s1__vr13_48h_s2"
+    },
+    {
+      "match_id": "algorithm__vr11_48h_s2__vr13_48h_s0",
+      "kind": "algorithm",
+      "policy_a": "vr11_48h_s2",
+      "opponent": "vr13_48h_s0",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_48h_s2__vr13_48h_s0"
+    },
+    {
+      "match_id": "algorithm__vr11_48h_s2__vr13_48h_s1",
+      "kind": "algorithm",
+      "policy_a": "vr11_48h_s2",
+      "opponent": "vr13_48h_s1",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_48h_s2__vr13_48h_s1"
+    },
+    {
+      "match_id": "algorithm__vr11_48h_s2__vr13_48h_s2",
+      "kind": "algorithm",
+      "policy_a": "vr11_48h_s2",
+      "opponent": "vr13_48h_s2",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_48h_s2__vr13_48h_s2"
+    },
+    {
+      "match_id": "algorithm__vr11_72h_s0__vr13_72h_s0",
+      "kind": "algorithm",
+      "policy_a": "vr11_72h_s0",
+      "opponent": "vr13_72h_s0",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_72h_s0__vr13_72h_s0"
+    },
+    {
+      "match_id": "algorithm__vr11_72h_s0__vr13_72h_s1",
+      "kind": "algorithm",
+      "policy_a": "vr11_72h_s0",
+      "opponent": "vr13_72h_s1",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_72h_s0__vr13_72h_s1"
+    },
+    {
+      "match_id": "algorithm__vr11_72h_s0__vr13_72h_s2",
+      "kind": "algorithm",
+      "policy_a": "vr11_72h_s0",
+      "opponent": "vr13_72h_s2",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_72h_s0__vr13_72h_s2"
+    },
+    {
+      "match_id": "algorithm__vr11_72h_s1__vr13_72h_s0",
+      "kind": "algorithm",
+      "policy_a": "vr11_72h_s1",
+      "opponent": "vr13_72h_s0",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_72h_s1__vr13_72h_s0"
+    },
+    {
+      "match_id": "algorithm__vr11_72h_s1__vr13_72h_s1",
+      "kind": "algorithm",
+      "policy_a": "vr11_72h_s1",
+      "opponent": "vr13_72h_s1",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_72h_s1__vr13_72h_s1"
+    },
+    {
+      "match_id": "algorithm__vr11_72h_s1__vr13_72h_s2",
+      "kind": "algorithm",
+      "policy_a": "vr11_72h_s1",
+      "opponent": "vr13_72h_s2",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_72h_s1__vr13_72h_s2"
+    },
+    {
+      "match_id": "algorithm__vr11_72h_s2__vr13_72h_s0",
+      "kind": "algorithm",
+      "policy_a": "vr11_72h_s2",
+      "opponent": "vr13_72h_s0",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_72h_s2__vr13_72h_s0"
+    },
+    {
+      "match_id": "algorithm__vr11_72h_s2__vr13_72h_s1",
+      "kind": "algorithm",
+      "policy_a": "vr11_72h_s2",
+      "opponent": "vr13_72h_s1",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_72h_s2__vr13_72h_s1"
+    },
+    {
+      "match_id": "algorithm__vr11_72h_s2__vr13_72h_s2",
+      "kind": "algorithm",
+      "policy_a": "vr11_72h_s2",
+      "opponent": "vr13_72h_s2",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr11_72h_s2__vr13_72h_s2"
+    },
+    {
+      "match_id": "algorithm__vr12_24h_s0__vr13_24h_s0",
+      "kind": "algorithm",
+      "policy_a": "vr12_24h_s0",
+      "opponent": "vr13_24h_s0",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr12_24h_s0__vr13_24h_s0"
+    },
+    {
+      "match_id": "algorithm__vr12_24h_s0__vr13_24h_s1",
+      "kind": "algorithm",
+      "policy_a": "vr12_24h_s0",
+      "opponent": "vr13_24h_s1",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr12_24h_s0__vr13_24h_s1"
+    },
+    {
+      "match_id": "algorithm__vr12_24h_s0__vr13_24h_s2",
+      "kind": "algorithm",
+      "policy_a": "vr12_24h_s0",
+      "opponent": "vr13_24h_s2",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr12_24h_s0__vr13_24h_s2"
+    },
+    {
+      "match_id": "algorithm__vr12_24h_s1__vr13_24h_s0",
+      "kind": "algorithm",
+      "policy_a": "vr12_24h_s1",
+      "opponent": "vr13_24h_s0",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr12_24h_s1__vr13_24h_s0"
+    },
+    {
+      "match_id": "algorithm__vr12_24h_s1__vr13_24h_s1",
+      "kind": "algorithm",
+      "policy_a": "vr12_24h_s1",
+      "opponent": "vr13_24h_s1",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr12_24h_s1__vr13_24h_s1"
+    },
+    {
+      "match_id": "algorithm__vr12_24h_s1__vr13_24h_s2",
+      "kind": "algorithm",
+      "policy_a": "vr12_24h_s1",
+      "opponent": "vr13_24h_s2",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr12_24h_s1__vr13_24h_s2"
+    },
+    {
+      "match_id": "algorithm__vr12_24h_s2__vr13_24h_s0",
+      "kind": "algorithm",
+      "policy_a": "vr12_24h_s2",
+      "opponent": "vr13_24h_s0",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr12_24h_s2__vr13_24h_s0"
+    },
+    {
+      "match_id": "algorithm__vr12_24h_s2__vr13_24h_s1",
+      "kind": "algorithm",
+      "policy_a": "vr12_24h_s2",
+      "opponent": "vr13_24h_s1",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr12_24h_s2__vr13_24h_s1"
+    },
+    {
+      "match_id": "algorithm__vr12_24h_s2__vr13_24h_s2",
+      "kind": "algorithm",
+      "policy_a": "vr12_24h_s2",
+      "opponent": "vr13_24h_s2",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr12_24h_s2__vr13_24h_s2"
+    },
+    {
+      "match_id": "algorithm__vr12_48h_s0__vr13_48h_s0",
+      "kind": "algorithm",
+      "policy_a": "vr12_48h_s0",
+      "opponent": "vr13_48h_s0",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr12_48h_s0__vr13_48h_s0"
+    },
+    {
+      "match_id": "algorithm__vr12_48h_s0__vr13_48h_s1",
+      "kind": "algorithm",
+      "policy_a": "vr12_48h_s0",
+      "opponent": "vr13_48h_s1",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr12_48h_s0__vr13_48h_s1"
+    },
+    {
+      "match_id": "algorithm__vr12_48h_s0__vr13_48h_s2",
+      "kind": "algorithm",
+      "policy_a": "vr12_48h_s0",
+      "opponent": "vr13_48h_s2",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr12_48h_s0__vr13_48h_s2"
+    },
+    {
+      "match_id": "algorithm__vr12_48h_s1__vr13_48h_s0",
+      "kind": "algorithm",
+      "policy_a": "vr12_48h_s1",
+      "opponent": "vr13_48h_s0",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr12_48h_s1__vr13_48h_s0"
+    },
+    {
+      "match_id": "algorithm__vr12_48h_s1__vr13_48h_s1",
+      "kind": "algorithm",
+      "policy_a": "vr12_48h_s1",
+      "opponent": "vr13_48h_s1",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr12_48h_s1__vr13_48h_s1"
+    },
+    {
+      "match_id": "algorithm__vr12_48h_s1__vr13_48h_s2",
+      "kind": "algorithm",
+      "policy_a": "vr12_48h_s1",
+      "opponent": "vr13_48h_s2",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr12_48h_s1__vr13_48h_s2"
+    },
+    {
+      "match_id": "algorithm__vr12_48h_s2__vr13_48h_s0",
+      "kind": "algorithm",
+      "policy_a": "vr12_48h_s2",
+      "opponent": "vr13_48h_s0",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr12_48h_s2__vr13_48h_s0"
+    },
+    {
+      "match_id": "algorithm__vr12_48h_s2__vr13_48h_s1",
+      "kind": "algorithm",
+      "policy_a": "vr12_48h_s2",
+      "opponent": "vr13_48h_s1",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr12_48h_s2__vr13_48h_s1"
+    },
+    {
+      "match_id": "algorithm__vr12_48h_s2__vr13_48h_s2",
+      "kind": "algorithm",
+      "policy_a": "vr12_48h_s2",
+      "opponent": "vr13_48h_s2",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr12_48h_s2__vr13_48h_s2"
+    },
+    {
+      "match_id": "algorithm__vr12_72h_s0__vr13_72h_s0",
+      "kind": "algorithm",
+      "policy_a": "vr12_72h_s0",
+      "opponent": "vr13_72h_s0",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr12_72h_s0__vr13_72h_s0"
+    },
+    {
+      "match_id": "algorithm__vr12_72h_s0__vr13_72h_s1",
+      "kind": "algorithm",
+      "policy_a": "vr12_72h_s0",
+      "opponent": "vr13_72h_s1",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr12_72h_s0__vr13_72h_s1"
+    },
+    {
+      "match_id": "algorithm__vr12_72h_s0__vr13_72h_s2",
+      "kind": "algorithm",
+      "policy_a": "vr12_72h_s0",
+      "opponent": "vr13_72h_s2",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr12_72h_s0__vr13_72h_s2"
+    },
+    {
+      "match_id": "algorithm__vr12_72h_s1__vr13_72h_s0",
+      "kind": "algorithm",
+      "policy_a": "vr12_72h_s1",
+      "opponent": "vr13_72h_s0",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr12_72h_s1__vr13_72h_s0"
+    },
+    {
+      "match_id": "algorithm__vr12_72h_s1__vr13_72h_s1",
+      "kind": "algorithm",
+      "policy_a": "vr12_72h_s1",
+      "opponent": "vr13_72h_s1",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr12_72h_s1__vr13_72h_s1"
+    },
+    {
+      "match_id": "algorithm__vr12_72h_s1__vr13_72h_s2",
+      "kind": "algorithm",
+      "policy_a": "vr12_72h_s1",
+      "opponent": "vr13_72h_s2",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr12_72h_s1__vr13_72h_s2"
+    },
+    {
+      "match_id": "algorithm__vr12_72h_s2__vr13_72h_s0",
+      "kind": "algorithm",
+      "policy_a": "vr12_72h_s2",
+      "opponent": "vr13_72h_s0",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr12_72h_s2__vr13_72h_s0"
+    },
+    {
+      "match_id": "algorithm__vr12_72h_s2__vr13_72h_s1",
+      "kind": "algorithm",
+      "policy_a": "vr12_72h_s2",
+      "opponent": "vr13_72h_s1",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr12_72h_s2__vr13_72h_s1"
+    },
+    {
+      "match_id": "algorithm__vr12_72h_s2__vr13_72h_s2",
+      "kind": "algorithm",
+      "policy_a": "vr12_72h_s2",
+      "opponent": "vr13_72h_s2",
+      "duplicate_pairs": 100000,
+      "shards": 20,
+      "stream_key": "algorithm__vr12_72h_s2__vr13_72h_s2"
+    }
+  ],
+  "revision": 2,
+  "study_c": {
+    "configurations": {
+      "11": "VR-DeepDCFR+ (paper configuration, raw inputs)",
+      "12": "VR-DeepPDCFR+ (paper configuration, raw inputs)",
+      "13": "VR-DeepPDCFR+ (Experiment 8 continued to 72h, rich AE inputs)"
+    },
+    "hours": [
+      24,
+      48,
+      72
+    ],
+    "primary_hours": 72,
+    "ordered_pairs": [
+      [
+        11,
+        12
+      ],
+      [
+        11,
+        13
+      ],
+      [
+        12,
+        13
+      ]
+    ],
+    "seed_design": "Full 3 by 3 cross-product at each matched training time, equal cell weights.",
+    "reported_payoff": "Positive favours policy A. Report the negated value for the reverse entry in each configuration matrix.",
+    "source_mapping": "experiment identifies the comparison group. source_experiment identifies the physical checkpoint producer. For group 13, 24h and 48h come from Experiment 8 and 72h comes from Experiment 13.",
+    "rich_continuation_by_seed": {
+      "0": {
+        "source_48h_manifest_sha256": "9ea6a86b02db6f4cb7cc38b6ef36e4aa4442a81348f04e24faef0e9ef55f00c3",
+        "source_nodes_touched": 274371228,
+        "source_episodes": 26200000,
+        "resume_iteration": 1310,
+        "resume_active_seconds": 172881.37842786298
+      },
+      "1": {
+        "source_48h_manifest_sha256": "e53a9e4f6dcad401d7aa5e0cd30ba968eb1a7fd085d97b99812c3226900bab02",
+        "source_nodes_touched": 277528397,
+        "source_episodes": 26460000,
+        "resume_iteration": 1323,
+        "resume_active_seconds": 172920.43172637402
+      },
+      "2": {
+        "source_48h_manifest_sha256": "6dbe34026487a88c66a7fdecc797ffd14fd335cf55f2dbc5996eb46405ab1dbd",
+        "source_nodes_touched": 303534623,
+        "source_episodes": 29120000,
+        "resume_iteration": 1456,
+        "resume_active_seconds": 172893.93476233399
+      }
+    }
+  },
+  "intervals": {
+    "pointwise": 0.95,
+    "familywise_target": 0.95,
+    "method": "Bonferroni over five primary contrasts",
+    "adjusted_marginal_level": 0.99,
+    "bootstrap_draws": 30000
+  }
+}

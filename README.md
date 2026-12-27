@@ -169,3 +169,10 @@ Three fresh 48-active-hour VR-DeepPDCFR+ runs (seeds 0/1/2), using the exact
 UCV Experiment 38 AE features and the selected Experiment 6 learning recipe.
 UCV is reused as a historical reference. See the [experiment contract and launch
 instructions](experiments/fhp/exp8_vr_deep_rich_ae_48h/README.md).
+
+## Experiment 14 — FHP duration and three-way evaluation
+
+Evaluate Experiment 11 against five rule agents and its earlier checkpoints,
+then play all three pairings of Experiments 11, 12 and 13 at 24, 48 and 72 hours.
+The [protocol and Batch instructions](experiments/fhp/exp14_vr_deep_evaluation/README.md)
+cover the frozen sources, local smoke test, cloud launch, recovery and reports.
